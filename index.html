@@ -1,1288 +1,717 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#0d1020">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WikipediaBon</title>
-<meta name="description" content="The encyclopedia of MrBon characters">
-<link rel="canonical" href="https://wikipediabon.com/">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("mrbon_theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MrBon StudioX — independent games</title>
+<meta name="description" content="MrBon StudioX — independent games. Home of Survive from MrBon and BonSquad (Roblox).">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="WikipediaBon">
-<meta property="og:title" content="WikipediaBon">
-<meta property="og:description" content="The encyclopedia of MrBon characters">
-<meta property="og:url" content="https://wikipediabon.com/">
-<meta property="og:image" content="https://wikipediabon.com/mrbon-icon.png">
+<meta property="og:title" content="MrBon StudioX — independent games">
+<meta property="og:description" content="Independent games. Home of Survive from MrBon.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="WikipediaBon">
-<meta name="twitter:description" content="The encyclopedia of MrBon characters">
-<meta name="twitter:image" content="https://wikipediabon.com/mrbon-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"WikipediaBon","alternateName":"wikipediabon.com","url":"https://wikipediabon.com/","description":"The encyclopedia of MrBon characters"}</script>
-<meta name="google-adsense-account" content="ca-pub-8058011185542404">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8058011185542404"
-     crossorigin="anonymous"></script>
-<link rel="icon" type="image/png" href="mrbon-icon.png">
+<link rel="icon" type="image/png" href="studio-t.png">
+<link rel="preload" as="image" href="scare.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@500;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d1020;--card:#171b30;--ink:#f3efe8;--mut:#9aa0bd}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;min-height:100vh}
-[hidden]{display:none!important}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-:focus-visible{outline:3px solid #ffc83d;outline-offset:2px}
-.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);background:radial-gradient(55vmax 55vmax at 0% 0%,rgba(59,107,255,.38),transparent 60%),radial-gradient(55vmax 55vmax at 100% 25%,rgba(160,75,255,.32),transparent 60%),radial-gradient(60vmax 60vmax at 10% 100%,rgba(255,95,208,.22),transparent 60%),radial-gradient(50vmax 50vmax at 100% 100%,rgba(42,212,255,.22),transparent 60%)}
-/* ===== LIQUID GLASS (only gradients + inner highlights: no heavy blur) ===== */
-.btn{isolation:isolate;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;color:inherit;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06) 55%,rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 18px rgba(255,255,255,.07),0 8px 24px rgba(0,0,0,.32)}
-.btn::before{content:"";position:absolute;left:8%;right:8%;top:1px;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));z-index:-1}
-.btn::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,150,210,.9),rgba(130,220,255,.95),rgba(255,235,150,.9),transparent);opacity:.8;z-index:-1}
-.btn:hover{background:linear-gradient(135deg,rgba(255,255,255,.36),rgba(255,255,255,.1) 55%,rgba(255,255,255,.2))}
-.btn.sm{padding:8px 12px;font-size:13px}
-.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:flex-end;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
-.fl{display:inline-flex;width:28px;height:20px;align-items:center;justify-content:center;font-size:17px;line-height:1;flex:none}
-.fl img{width:28px;height:20px;object-fit:cover;border-radius:3px}
-.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 18px 60px;background:radial-gradient(ellipse at 50% 40%,rgba(42,58,120,.5) 0,transparent 60%),radial-gradient(ellipse at 20% 90%,rgba(90,58,34,.4) 0,transparent 55%)}
-.hero img.wm{width:min(94vw,920px);height:auto;animation:pop 1s ease both}
-.hero p{margin-top:22px;color:var(--mut);font-size:clamp(15px,2.4vw,19px);animation:fade 1s .6s both}
-.down{margin-top:34px;animation:fade 1s 1s both}
-.down a{display:block;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 20px rgba(0,0,0,.3);color:#fff;text-decoration:none;font-size:22px;line-height:44px}
-@keyframes pop{from{opacity:0;transform:scale(.7) translateY(30px)}}
-@keyframes fade{from{opacity:0;transform:translateY(14px)}}
-main{max-width:1180px;margin:0 auto;padding:70px 16px 40px}
-h2{font-size:clamp(26px,5vw,40px);margin-bottom:6px}
-.sub{color:var(--mut);margin-bottom:28px}
-.srch{display:flex;gap:12px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
-.srch input{flex:1;min-width:200px;font-size:16px;padding:14px 18px 14px 48px;border-radius:999px;border:1px solid rgba(255,255,255,.34);color:#fff;font:inherit;font-size:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-opacity='.75' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 18px center,linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 55%,rgba(255,255,255,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,150,210,.35),0 8px 24px rgba(0,0,0,.28)}
-input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit}
-.srch span{color:var(--mut);font-size:14px}
-.legend{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 22px}
-.chip{isolation:isolate;position:relative;overflow:hidden;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:800;color:#10101a;border:2px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 6px rgba(0,0,0,.2),0 4px 14px rgba(0,0,0,.3)}
-.chip::before{content:"";position:absolute;left:6%;right:6%;top:1px;height:48%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));z-index:-1}
-.chip.on{border-color:#fff}
-.t-rare{background:#3ddc84}.t-super-rare{background:#4aa3ff}.t-epic{background:#b45cff;color:#fff}.t-mythic{background:#ff4d6d}.t-legendary{background:#ffc83d}
-.t-bonmax{background:linear-gradient(90deg,#f33,#fa0,#ee2,#3d5,#2cf,#74f,#f4c)}
-.t-secret{background:#000;color:#fff;border-color:#fff}
-.t-bonultra{background:linear-gradient(90deg,#ffd400,#fff,#ffd400);border-color:#000}
-.t-developer{background:linear-gradient(90deg,#8a8a8a,#fff,#8a8a8a)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
-@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
-/* ===== cards: effects use only transform/opacity (GPU, no repaint); off-screen cards run nothing ===== */
-.card{position:relative;isolation:isolate;border-radius:20px;padding:3px;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
-.card.show{opacity:1;transform:none}
-.card.show:hover{transform:translateY(-4px)}
-.ring{position:absolute;inset:0;border-radius:20px;overflow:hidden;z-index:-1;background:var(--c,#667)}
-.card::after{content:"";position:absolute;inset:0;border-radius:20px;z-index:-2;pointer-events:none;box-shadow:0 0 24px var(--g,transparent)}
-.card:not(.vis),.card:not(.vis) *{animation-play-state:paused!important}
-.card:not(.vis) .ring::before,.card:not(.vis)::after,.card:not(.vis) .nm::before,.card:not(.vis) .nm::after{animation:none!important}
-.in{position:relative;background:var(--card);border-radius:17px;overflow:hidden;height:100%;cursor:pointer}
-.ph{position:relative;aspect-ratio:3/4;background:#fff;overflow:hidden}
-.ph img,.ph canvas.pic{width:100%;height:100%;object-fit:cover;display:block}
-.ph img{opacity:0;transition:opacity .25s}.ph img.ld{opacity:1}
-.bhc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.meta{position:relative;overflow:hidden;padding:12px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 60%,rgba(255,255,255,.1));border-top:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.2)}
-.meta::after{content:"";position:absolute;top:-50%;left:-30%;width:55%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);transform:rotate(12deg);pointer-events:none}
-.nm{position:relative;display:inline-block;font-weight:800;font-size:17px;overflow-wrap:anywhere}
-.rb{position:relative;display:inline-block;margin:6px 0 0;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--c);color:#10101a;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 8px rgba(0,0,0,.3)}
-.meta>.nm{display:block}
-@keyframes slide{to{transform:translateX(-33.3333%)}}
-@keyframes rot{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes sweep{0%{transform:translateX(0)}60%,100%{transform:translateX(420%)}}
-@keyframes breathe{0%,100%{opacity:1}50%{opacity:.4}}
-@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
-@keyframes twinkle{0%,100%{opacity:.5}20%{opacity:1}38%{opacity:.65}60%{opacity:1}82%{opacity:.55}}
-@keyframes flick{0%,100%{opacity:.85}8%{opacity:.3}12%{opacity:.95}55%{opacity:.7}58%{opacity:.25}61%{opacity:.9}}
-@keyframes hue{to{filter:hue-rotate(360deg)}}
-.slide::before,.r-bonmax .ring::before,.r-secret .ring::before,.r-developer .ring::before,.r-original .ring::before{content:"";position:absolute;left:0;top:0;bottom:0;width:300%;animation:slide 3s linear infinite}
-.spin::before,.r-epic .ring::before,.r-bonultra .ring::before,.card.galaxy .ring::before,.card.void .ring::before{content:"";position:absolute;left:50%;top:50%;width:300%;aspect-ratio:1;animation:rot 5s linear infinite}
-.shine::before,.r-super-rare .ring::before,.r-legendary .ring::before{content:"";position:absolute;top:0;bottom:0;left:-45%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:sweep 3.4s ease-in-out infinite}
-.r-rare{--c:#3ddc84;--g:#3ddc8470}.r-rare::after{animation:breathe 4s ease-in-out infinite}
-.r-super-rare{--c:#4aa3ff;--g:#4aa3ff99}.r-super-rare::after{animation:twinkle 2.6s ease-in-out infinite}
-.r-epic{--c:#7a3cff;--g:#b45cffaa}.r-epic .ring::before{background:conic-gradient(#b45cff,#5b2bd6,#e7b6ff,#5b2bd6,#b45cff);animation-duration:6s}.r-epic::after{animation:pulse 2.4s ease-in-out infinite}
-.r-mythic{--c:#ff4d6d;--g:#ff4d6dcc}.r-mythic .ring{background:linear-gradient(135deg,#ff6a86,#a3112b)}.r-mythic::after{animation:pulse 1.5s ease-in-out infinite}
-.r-legendary{--c:#ffc83d;--g:#ffc83d99}.r-legendary .ring{background:linear-gradient(135deg,#ffe27a,#d99a00)}.r-legendary .ring::before{width:55%;animation-duration:3.8s}.r-legendary::after{animation:breathe 3s ease-in-out infinite}
-.r-bonmax{--g:#ff5fd0aa}.r-bonmax .ring{background:#2a2a40}.r-bonmax .ring::before{background:linear-gradient(90deg,#f33,#fa0,#ee2,#3d5,#2cf,#74f,#f4c,#f33,#fa0,#ee2,#3d5,#2cf,#74f,#f4c,#f33,#fa0,#ee2,#3d5,#2cf,#74f,#f4c,#f33)}.r-bonmax::after{animation:hue 6s linear infinite}
-.r-bonmax .rb{background:linear-gradient(90deg,#f33,#fa0,#ee2,#3d5,#2cf,#74f,#f4c);color:#111}
-.r-bonmax .in{background:linear-gradient(160deg,#1c1830,#171b30)}
-.r-bonmax .nm{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
-.r-secret{--c:#d8d8d8;--g:#ffffff55}.r-secret .ring{background:#222}.r-secret .ring::before{background:linear-gradient(90deg,#000,#fff,#000,#fff,#000,#fff,#000);animation-duration:4.5s}.r-secret::after{animation:flick 5s linear infinite}
-.r-secret .in{background:#0b0b0b}.r-secret .rb{background:#fff;color:#000}
-.r-bonultra{--c:#ffd400;--g:#ffd400aa}.r-bonultra .ring{background:#2a2000}.r-bonultra .ring::before{background:conic-gradient(#ffd400,#fff,#ffb800,#fff,#ffd400,#fff,#ffb800,#fff,#ffd400);animation-duration:4s}.r-bonultra::after{animation:breathe 2.6s ease-in-out infinite}
-.r-bonultra .in{background:linear-gradient(160deg,#050505,#17140a)}
-.r-bonultra .ph{background:#000}
-.r-bonultra .rb{background:linear-gradient(90deg,#ffd400,#fff,#ffd400);color:#000;border:1px solid #000}
-.r-bonultra .nm{background:linear-gradient(90deg,#ffd400,#fff,#ffd400);-webkit-background-clip:text;background-clip:text;color:transparent}
-.r-developer{--c:#cfcfcf;--g:#e6e8eeaa}.r-developer .ring{background:#555}.r-developer .ring::before{background:linear-gradient(90deg,#8a8a8a,#fff,#8a8a8a,#fff,#8a8a8a,#fff,#8a8a8a);animation-duration:4s}.r-developer::after{animation:breathe 3.4s ease-in-out infinite}
-.r-developer .rb{background:linear-gradient(90deg,#9a9a9a,#fff,#9a9a9a);color:#111}
-.r-developer .nm{background:linear-gradient(90deg,#aab,#fff,#aab);-webkit-background-clip:text;background-clip:text;color:transparent}
-.r-original{--c:#6b4a2e;--g:#4a7bd6aa}.r-original .ring{background:#4a3a2a}.r-original .ring::before{background:linear-gradient(90deg,#8a5f3e,#2d4b94,#6b4a2e,#4a7bd6,#8a5f3e,#2d4b94,#6b4a2e,#4a7bd6,#8a5f3e,#2d4b94,#6b4a2e,#4a7bd6,#8a5f3e);animation-duration:5s}.r-original::after{animation:breathe 3.6s ease-in-out infinite}
-.r-original .rb{background:linear-gradient(90deg,#8a5f3e,#2d4b94);color:#fff}
-.r-original .nm{background:linear-gradient(90deg,#e0b184,#9fc0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card.glitch{--c:#ff1a1a;--g:#ff1a1a99;animation:gl 6s infinite steps(1)}
-.card.glitch .ring{background:#ff1a1a}.card.glitch .ring::before,.card.glitch::after{content:none}.card.glitch::after{content:""}.card.glitch::after{animation:none}
-.card.glitch .in{background:#1a0000}.card.glitch .nm{background:none;color:#ff4040;-webkit-text-fill-color:#ff4040;text-shadow:2px 0 #0ff,-2px 0 #f0f}.card.glitch .rb{background:#ff1a1a;color:#000}
-.card.glitch .ph{animation:gl2 6s infinite steps(1)}
-@keyframes gl{0%,93%,98%,100%{transform:none}94%{transform:translate(-4px,1px) skewX(4deg)}95%{transform:translate(5px,-1px) skewX(-5deg)}96%{transform:translate(-2px,2px)}}
-@keyframes gl2{0%,92%,98%,100%{filter:none;transform:none}93%{filter:hue-rotate(90deg) saturate(3);transform:translateX(5px) scaleY(1.03)}95%{filter:invert(1) hue-rotate(180deg);transform:translateX(-6px)}96.5%{filter:contrast(2) brightness(1.4)}}
-.card.galaxy{--c:#5a3cff;--g:#7a5cffbb}.card.galaxy .ring{background:#222}.card.galaxy .ring::before{background:conic-gradient(#2f6bff,#5fd0ff,#ff5fd0,#a04bff,#2f6bff);animation-duration:6s}.card.galaxy::after{animation:hue 8s linear infinite}
-.card.galaxy .in{background:linear-gradient(160deg,#050818,#16062e)}.card.galaxy .ph{background:#fff}
-.card.galaxy .nm{background:linear-gradient(90deg,#7cb8ff,#c48bff,#ff7fd6,#6fe0ff,#a38bff);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;width:fit-content}
-.card.galaxy .nm::before,.card.galaxy .nm::after{content:"";position:absolute;inset:-5px -8px;pointer-events:none;animation:twinkle 2.4s ease-in-out infinite;background:radial-gradient(circle at 8% 25%,#fff 0 1.3px,transparent 2.2px),radial-gradient(circle at 42% 75%,#9fefff 0 1px,transparent 2px),radial-gradient(circle at 78% 20%,#fff 0 1.4px,transparent 2.2px),radial-gradient(circle at 96% 70%,#ffb0e8 0 1px,transparent 2px)}
-.card.galaxy .nm::after{animation-delay:-1.2s;transform:scale(-1,1)}
-.card.void{--g:#8a3dffcc}.card.void .ring{background:#150a26}.card.void .ring::before{background:conic-gradient(#0a0014,#8a3dff,#0a0014,#c9a0ff,#0a0014);animation-duration:5s}.card.void::after{animation:pulse 2.2s ease-in-out infinite}
-.card.void .in{background:linear-gradient(160deg,#0a0414,#1a0830)}.card.void .ph{background:#150a26}
-.card.void .nm{background:none;color:#e5d0ff;text-shadow:0 0 10px #8a3dff;-webkit-text-fill-color:#e5d0ff}
-.card.void .rb{background:linear-gradient(90deg,#8a3dff,#e5d0ff,#8a3dff);color:#10001e;border:1px solid #10001e}
-.t-original{background:linear-gradient(90deg,#8a5f3e,#2d4b94);color:#fff}
-/* MrBon variants: gem-shaped buttons (Gold / Diamond / Emerald / Ruby) */
-.phs.gems{gap:2px;align-items:flex-end;margin:14px 0 4px}
-.phs.gems button{position:relative;border:0;border-radius:0;padding:10px 18px 17px;min-width:84px;clip-path:polygon(15% 0,85% 0,100% 38%,50% 100%,0 38%);font-weight:900;color:#10101a;opacity:.78;transition:opacity .2s,transform .2s;
-  background:linear-gradient(115deg,rgba(255,255,255,.9) 0 11%,transparent 11% 29%,rgba(255,255,255,.5) 29% 33%,transparent 33%),linear-gradient(65deg,transparent 0 58%,rgba(255,255,255,.45) 58% 63%,transparent 63%),var(--gem)}
-.phs.gems button[data-v=gold]{--gem:linear-gradient(135deg,#ffe27a,#d99a00 55%,#fff3b0);--glow:#ffc83d}
-.phs.gems button[data-v=diamond]{--gem:linear-gradient(135deg,#bff3ff,#7ad6ff 40%,#c9a8ff 70%,#fff);--glow:#8fe8ff}
-.phs.gems button[data-v=emerald]{--gem:linear-gradient(135deg,#8dffc4,#12b866 55%,#b4ffd9);--glow:#2fd37a}
-.phs.gems button[data-v=ruby]{--gem:linear-gradient(135deg,#ff9fbd,#e0115f 55%,#ff7a9d);--glow:#ff2a6a;color:#fff}
-.phs.gems button[data-v=original]{clip-path:none;border-radius:999px;padding:9px 16px;margin-right:6px;background:linear-gradient(135deg,#8a5f3e,#2d4b94);color:#fff;align-self:center}
-.phs.gems button.on{opacity:1;transform:translateY(-2px);filter:drop-shadow(0 0 7px var(--glow,#fff)) drop-shadow(0 0 1px #fff)}
-.phs.gems button[data-v=original].on{background:linear-gradient(135deg,#a8774f,#3d63c4);filter:drop-shadow(0 0 6px #4a7bd6)}
-.phs.gems button:not([data-v=original]).on::after{content:"\2726";position:absolute;right:20%;top:1px;font-size:11px;color:#fff;text-shadow:0 0 6px #fff;animation:twinkle 1.6s ease-in-out infinite}
-.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:50px 10px;border:2px dashed rgba(255,255,255,.25);border-radius:20px}
-.ov{position:fixed;inset:0;z-index:60;background:rgba(6,8,24,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:14px}
-.box{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 42%,rgba(255,255,255,.1)),rgba(16,20,48,.78);border:1px solid rgba(255,255,255,.36);border-radius:26px;width:min(520px,100%);max-height:92svh;overflow:auto;padding:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 1px 0 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.2),0 24px 70px rgba(0,0,0,.55)}
-.box h3{font-size:22px;margin-bottom:14px}
-.row{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
-.det img{width:100%;border-radius:16px;max-height:50svh;object-fit:contain;background:#fff;display:block}
-.det p{margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.det h4{margin:20px 0 4px;font-size:20px;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:4px}.det h5{margin:14px 0 0;font-size:16px}
-.det ul,.det ol{margin:8px 0 0 22px}.det li{margin:3px 0}
-.lg{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:14px}
-.lg:hover{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}.lg small{color:var(--mut);margin-left:auto}
-.lgl{max-height:50svh;overflow:auto;margin-top:12px}
-footer{text-align:center;padding:40px 16px calc(34px + env(safe-area-inset-bottom));margin:50px 12px 12px;border-radius:28px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 45%,rgba(255,255,255,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.12),0 12px 40px rgba(0,0,0,.35)}
-footer a{display:inline-block}footer img{width:84px;height:auto;transition:transform .3s}footer a:hover img{transform:rotate(-8deg) scale(1.1)}
-footer .btn.studiox{display:inline-flex;padding:7px 20px 7px 7px;gap:12px;font-size:17px;font-weight:800}
-footer .studiox img{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain;flex:none}
-footer p{margin-top:10px;color:var(--mut);font-size:14px}
-.src{font-size:11px;line-height:1.35;color:var(--mut);text-align:center;padding:5px 8px 6px;overflow-wrap:anywhere}
-.src a{color:#8fc2ff;text-decoration:underline;text-underline-offset:2px;position:relative;z-index:2}
-.hero .src{margin-top:8px;padding:0}.det .src{padding:6px 4px 0}footer .src{margin-top:6px;padding:0}.empty .src{margin:0 0 12px}
-.cred{list-style:none;margin:14px 0 0;padding:0}
-.cred li{padding:11px 0;border-top:1px solid rgba(255,255,255,.18);overflow-wrap:anywhere}
-.cred li:first-child{border-top:0}
-.cred small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
-.cred a{color:#8fc2ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.apkp{margin-top:14px;font-size:13px;white-space:normal;overflow-wrap:anywhere}.apkp a{color:#8fc2ff}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06)),rgba(22,26,58,.86);color:#fff;border:1px solid rgba(255,255,255,.38);padding:12px 18px;border-radius:999px;font-weight:700;z-index:99;max-width:92vw;text-align:center;transition:opacity .3s;opacity:0;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 30px rgba(0,0,0,.4)}
-#toast.on{opacity:1}
-.offbar{position:fixed;top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:31;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;max-width:92vw;text-align:center;border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px rgba(0,0,0,.35);background:linear-gradient(135deg,rgba(255,176,60,.9),rgba(220,110,40,.85));color:#2a1604}
-.offbar.on{background:linear-gradient(135deg,rgba(70,220,130,.92),rgba(30,160,90,.88));color:#04200f}
-.offbox{text-align:center}
-.offbox svg{width:84px;height:84px;margin:4px auto 10px;display:block}
-.offbox .offimg{width:min(220px,62%);height:auto;margin:0 auto 8px;display:block}
-.offbox h3{margin-bottom:4px}.offbox .ru{font-size:18px;font-weight:700;color:#ffd9a0}
-.offbox p{color:var(--mut);margin-top:12px;font-size:14px}
-.offbox .row{justify-content:center}
-#scare{position:fixed;inset:0;z-index:200;pointer-events:none}
-#scare.j{background:#e00000;pointer-events:auto}
-#scare img{width:100%;height:100%;object-fit:contain;animation:shake .08s infinite}
-#scare.red{background:rgba(230,0,0,.5);transition:background var(--d,6s) linear;animation:rflick .5s infinite}
-#scare.red.dark{background:rgba(165,0,0,.62)}
-@keyframes rflick{0%,100%{opacity:1}30%{opacity:.93}60%{opacity:.85}}
-@keyframes shake{25%{transform:translate(8px,-6px) scale(1.04)}50%{transform:translate(-8px,6px)}75%{transform:translate(6px,8px) scale(1.06)}}
-body{top:0!important}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+:root{--ink:#111;--red:#e11d2e;--blue:#0a6fd0;--brown:#654329;--soft:#f5f3ee;--line:3px solid #111}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Rubik',sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,6vw,64px);letter-spacing:-.5px}
+h3{font-size:24px}
+p{margin:0 0 16px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img{max-width:100%}
+.px,.tag{font-family:'Pixelify Sans',monospace}
+section{padding:112px 24px}
+.wrap{max-width:1040px;margin:0 auto}
+.lead{font-size:clamp(18px,3vw,24px);color:#444;margin:14px 0 36px}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:#fff;z-index:60}
 
-/* ===== rarity tags: black inside, white text, animated border (BonMax rainbow, BonULTRA gold) ===== */
-@keyframes bordslide{to{background-position:0 0,100% 0}}
-@keyframes ultraglow{0%,100%{box-shadow:0 0 6px #ffd40088,0 0 0 rgba(255,212,0,0)}50%{box-shadow:0 0 16px #ffd400,0 0 26px #ffd40066}}
-.chip.t-bonmax,.r-bonmax .rb{background:linear-gradient(#000,#000) padding-box,linear-gradient(90deg,#f33,#fa0,#ee2,#3d5,#2cf,#74f,#f4c,#f33,#fa0,#ee2,#3d5,#2cf,#74f,#f4c,#f33) border-box;background-size:100% 100%,200% 100%;background-repeat:no-repeat,repeat-x;border:2px solid transparent;color:#fff;animation:bordslide 3s linear infinite}
-.chip.t-bonultra,.r-bonultra .rb{background:linear-gradient(#000,#000) padding-box,linear-gradient(90deg,#ffd400,#fff,#ffb800,#fff,#ffd400,#fff,#ffb800,#fff,#ffd400) border-box;background-size:100% 100%,200% 100%;background-repeat:no-repeat,repeat-x;border:2px solid transparent;color:#fff;animation:bordslide 2.2s linear infinite,ultraglow 2.2s ease-in-out infinite}
-.r-bonmax .rb,.r-bonultra .rb{padding:1px 9px}
-.chip.t-bonmax::before,.chip.t-bonultra::before{opacity:.25}
+/* signature: bear-ear tag */
+.tag{position:relative;isolation:isolate;display:inline-block;margin:0 0 22px;padding:5px 18px;border:var(--line);border-radius:999px;background:#fff;font-size:15px;letter-spacing:2px;text-transform:uppercase}
 
-/* ===== Chef Bon pops up and says "Bon appétit!" when his page is opened (5 min cooldown, never blocks clicks) ===== */
-#chefsay{position:fixed;right:0;bottom:0;z-index:80;width:min(88vw,370px);height:min(74vw,310px);pointer-events:none;visibility:hidden;transition:visibility 0s linear .9s}
-#chefsay.on{visibility:visible;transition-delay:0s}
-#chefsay img{position:absolute;right:-5%;bottom:-9%;width:min(55vw,235px);height:auto;transform-origin:50% 100%;transform:translateY(118%) rotate(9deg);transition:transform .75s cubic-bezier(.2,1.2,.4,1)}
-#chefsay.on img{transform:none;animation:chefwave2 1.3s ease-in-out .85s infinite}
-#chefsay:not(.on) img{transition-duration:.55s;transition-timing-function:ease-in}
-#chefsay .cb{position:absolute;left:1%;top:0;width:min(42vw,180px);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:4px solid #000;border-radius:50%;box-shadow:0 8px 26px rgba(0,0,0,.5);transform:scale(0) rotate(-10deg);transform-origin:85% 100%;transition:transform .5s cubic-bezier(.2,1.6,.4,1) .55s}
-#chefsay.on .cb{transform:scale(1) rotate(0)}
-#chefsay:not(.on) .cb{transition-delay:0s;transition-duration:.25s}
-#chefsay .cb span{font:900 clamp(22px,6.6vw,32px)/1.05 system-ui,"Segoe UI",Roboto,sans-serif;color:#000;letter-spacing:.2px}
-@keyframes chefwave2{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg) translateY(-4px)}}
-@media (prefers-reduced-motion:reduce){#chefsay img,#chefsay .cb{transition:none}#chefsay.on img{animation:none}}
+/* sticker cards */
+.card{border:var(--line);border-radius:22px;background:#fff;box-shadow:7px 7px 0 var(--ink);padding:28px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+.card.ink{background:var(--ink);color:#fff;box-shadow:7px 7px 0 var(--blue)}
 
-.moreW{grid-column:1/-1;display:flex;justify-content:center;padding:8px 0 22px}
-.btn.more{min-width:220px;justify-content:center;font-size:17px;font-weight:800;padding:12px 26px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border:var(--line);border-radius:999px;font-family:'Rubik',sans-serif;font-weight:800;font-size:18px;letter-spacing:.5px;text-decoration:none;background:#fff;color:var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn svg{flex:none}
 
-/* ===== classic look + performance: no glass/blur, calm cards, solid buttons ===== */
-.btn{background:#2b3160;border:1px solid rgba(255,255,255,.28);box-shadow:none;overflow:visible}
-.btn::before,.btn::after{display:none}
-.btn:hover{background:#3a4180}
-.btn.more{background:linear-gradient(135deg,#5b6cff,#8a4dff);border-color:rgba(255,255,255,.45);color:#fff;box-shadow:0 4px 14px rgba(90,80,255,.4)}
-.btn.more:hover{filter:brightness(1.12)}
-.top{background:rgba(13,16,32,.97);border-bottom:1px solid rgba(255,255,255,.12)}
-.down a{background:#2b3160;box-shadow:none}
-.chip{box-shadow:none}
-.meta{background:rgba(255,255,255,.07);box-shadow:none}.meta::after{display:none}
-.rb{box-shadow:none}
-.box{background:#161a38;box-shadow:0 20px 50px rgba(0,0,0,.55)}
-.ov{background:rgba(6,8,24,.85);-webkit-backdrop-filter:none;backdrop-filter:none}
-.card::after{box-shadow:0 0 10px var(--g,transparent)}
-.card:not(.glmax),.card:not(.glmax) *,.card:not(.glmax)::before,.card:not(.glmax)::after,.card:not(.glmax) *::before,.card:not(.glmax) *::after{animation:none!important}
-.card.glmax .ring,.card.glmax .ring::before,.card.glmax .ph img,.card.glmax .meta,.card.glmax .meta::after,.card.glmax .nm,.card.glmax .rb,.card.glmax::before,.card.glmax::after{animation:none!important}
-.card.glmax{animation:gl 5s infinite steps(1)}.card.glmax .ph{animation:gl2 5s infinite steps(1)}
-.card.glmax .nm{text-shadow:2px 0 #0ff,-2px 0 #f0f}
-@media(max-width:520px){
-  .grid{grid-template-columns:repeat(4,1fr);gap:6px}
-  .card{border-radius:12px;padding:2px}.ring,.card::after{border-radius:12px}.in{border-radius:10px}
-  .meta{padding:6px 5px 7px}.nm{font-size:11px;line-height:1.2}.rb{font-size:9px;padding:1px 6px;margin-top:4px}
-  .r-bonmax .rb,.r-bonultra .rb{padding:0 6px;border-width:1.5px}
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding-top:96px;padding-bottom:64px;text-align:center}
+.hero>*{position:relative}
+.logo-big{width:min(56vw,330px);height:auto;animation:pop 1s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.typed{font-size:clamp(40px,10vw,104px);letter-spacing:-1px;min-height:1.1em}
+.caret{display:inline-block;width:.07em;height:.85em;margin-left:.06em;background:var(--ink);vertical-align:-.06em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:10px}
+
+/* about */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start}
+.cols p{font-size:18px;color:#333}
+.stack{display:flex;flex-direction:column;gap:28px}
+.plist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.plist li{display:flex;align-items:center;gap:12px;font-weight:600}
+.plist li::before{content:"";width:12px;height:12px;background:var(--blue);flex:none}
+.card.ink p{color:#ddd;margin:12px 0 0}
+.card.ink .sig{font-family:'Pixelify Sans',monospace;color:#fff;font-size:17px}
+
+/* projects */
+.soft{background:var(--soft);border-block:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px;margin-top:20px}
+.proj{display:flex;flex-direction:column;gap:14px}
+.proj .art{height:230px;display:flex;align-items:center;justify-content:center;border:var(--line);border-radius:14px;background:#fff;background-image:radial-gradient(#e3e3e3 1.2px,transparent 1.2px);background-size:18px 18px}
+.bear{height:190px;width:auto;image-rendering:pixelated;animation:float 3.4s ease-in-out infinite;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@keyframes float{50%{transform:translateY(-10px)}}
+.badge{align-self:flex-start;font-family:'Pixelify Sans',monospace;font-size:14px;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border:2px solid var(--ink);border-radius:6px}
+.proj p{color:#444;margin:0}
+.proj .btn{align-self:flex-start;margin-top:6px}
+.bs{max-width:94%;max-height:210px;width:auto;height:auto;mix-blend-mode:multiply}
+
+/* IronTurboMax */
+.dark{background:var(--ink);color:#fff}
+.dark .tag{background:var(--ink);border-color:#fff}
+.iron{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:56px}
+.shield{flex:none}
+.shield img{display:block;height:260px;width:auto;filter:drop-shadow(0 0 26px rgba(77,163,255,.35));animation:float 4.2s ease-in-out infinite}
+.iron-info{flex:1 1 340px;max-width:540px}
+.dark .lead{color:#cfcfcf}
+.dark p{color:#ddd}
+.dark a.ul{color:#fff;font-weight:600}
+.fix{font-family:'Pixelify Sans',monospace;font-size:20px;letter-spacing:1px;color:#fff !important;margin-top:8px}
+
+
+/* project media: screenshots, progress, dev log */
+.media{margin-top:8px;padding-top:16px;border-top:2px dashed #ccc}
+.muted{margin:0;font-size:14px;color:#777}
+.stage{display:flex;justify-content:space-between;gap:12px;font-family:'Pixelify Sans',monospace;font-size:14px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.bar{height:14px;border:3px solid var(--ink);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-bottom:16px}
+.shot{padding:0;border:var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;aspect-ratio:16/10}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.log li{display:flex;gap:12px}
+.log time{font-family:'Pixelify Sans',monospace;color:var(--blue);flex:none}
+.lightbox{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+/* IronTurboMax */
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 20px}
+.tags span{padding:4px 14px;border:2px solid #fff;border-radius:999px;font-weight:600;font-size:15px}
+.steps{counter-reset:s;list-style:none;margin:6px 0 22px;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:flex;gap:14px;color:#ddd}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;display:grid;place-items:center;border:2px solid #fff;font-family:'Pixelify Sans',monospace;color:#fff}
+/* downloads + support */
+.dl-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.dl-card p{margin:4px 0 0;color:#555}
+.note{margin-top:28px;color:#555}
+.note a{font-weight:600}
+
+/* footer */
+footer{background:#000;color:#fff;padding:44px 24px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.foot strong{font-family:'Rubik',sans-serif;font-size:20px}
+.foot small{display:block;color:#aaa;font-size:14px}
+.soc{display:flex;align-items:center;gap:18px}
+.social{display:block;line-height:0;transition:transform .15s}
+.social:hover{transform:scale(1.12)}
+.social img{height:38px;width:auto;display:block;background:#fff;border-radius:8px;padding:3px}
+.by{color:#aaa;letter-spacing:1px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:640px){section{padding:84px 20px}.iron{gap:32px}.shield img{height:200px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.caret,.track,.bear,.shield img,.logo-big{animation:none}.card,.btn{transition:none}}
+
+/* Top bar + menu */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px 0 14px;background:#000;color:#fff}
+.brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none;color:#fff;font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(18px,5vw,24px);letter-spacing:.3px;white-space:nowrap}
+.brand img{height:40px;width:auto;display:block;flex:none}
+.burger{width:48px;height:48px;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.burger span{display:block;width:28px;height:3px;border-radius:3px;background:#fff;transition:transform .25s,opacity .2s}
+.burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.menu{position:absolute;top:100%;right:0;width:min(360px,100%);background:#000;border-top:1px solid #222;border-radius:0 0 16px 16px;padding:6px 16px 14px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+.menu.open{opacity:1;visibility:visible;transform:none}
+.menu a{display:flex;flex-direction:column;gap:3px;padding:16px 8px;color:#fff;text-decoration:none;border-bottom:1px solid #222;border-radius:8px;transition:background .15s}
+.menu a:last-child{border-bottom:0}
+.menu a:hover{background:#151515}
+.menu a strong{font-family:'Rubik',sans-serif;font-weight:800;font-size:21px;letter-spacing:.5px}
+.menu a span{font-size:14px;color:#a8a8a8}
+.menu .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:8px 0 10px;border-bottom:1px solid #222}
+.menu .mgrid a{flex-direction:row;padding:10px 8px;border:0;font-family:'Pixelify Sans',monospace;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#d6d6d6}
+.hero{padding-top:96px}
+
+/* theme toggle + app card */
+.tools{display:flex;align-items:center;gap:2px}
+@media (max-width:420px){.theme{width:40px;height:40px}.brand{gap:10px;font-size:18px}.brand img{height:34px}}
+.theme{width:46px;height:46px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.theme svg{width:24px;height:24px}
+.theme .i-sun{display:none}
+.hero>.space{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.app-card{margin-top:34px}
+.menu a.mi{flex-direction:row;align-items:center;gap:12px}
+.menu a.mi img{width:40px;height:40px;flex:none;border-radius:50%;background:#fff;object-fit:contain;padding:2px}
+.menu a.mi .mt{display:flex;flex-direction:column;gap:3px}
+.wiki{padding:0;overflow:hidden}
+.wiki-banner{display:block;width:100%;height:auto;border-bottom:var(--line)}
+.wiki-body{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px}
+.wiki-body p{flex:1 1 280px;margin:0;font-size:18px}
+.app-card{position:relative}
+.rec{position:absolute;top:-15px;right:22px;transform:rotate(3deg);padding:3px 14px;border-radius:8px;background:var(--blue);color:#fff;font-family:'Pixelify Sans',monospace;font-size:15px;letter-spacing:1px}
+.app-id{display:flex;align-items:center;gap:16px}
+.app-icon{width:72px;height:72px;flex:none;object-fit:contain;padding:6px;border:var(--line);border-radius:18px;background:#fff}
+.btn.off{background:#e9e9e9;color:#666;border-color:#999;box-shadow:none;cursor:not-allowed;pointer-events:none}
+.warn{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:3px solid var(--red);border-radius:12px;background:rgba(225,29,46,.07)}
+.warn svg{flex:none;color:var(--red);margin-top:1px}
+.warn p{margin:0;font-size:15px}
+
+.app-lead{font-family:'Rubik',sans-serif;font-weight:800;font-size:clamp(18px,3vw,22px);line-height:1.35;margin:0 0 20px}
+.app-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.app-row p{margin:4px 0 0;color:#555}
+.app-card .note{margin:18px 0 0;font-size:14px}
+.menu .mgrid a.active{color:#fff;box-shadow:inset 3px 0 0 #fff}
+
+/* dark mode: black space, white stars */
+html[data-theme="dark"]{--ink:#f4f4f4;--blue:#4da3ff;--soft:#0b0b0b;--line:3px solid #f4f4f4;color-scheme:dark}
+html[data-theme="dark"] body{background:#000}
+html[data-theme="dark"] :is(.lead,.cols p,.proj p,.dl-card p,.app-row p,.note,.muted){color:#bdbdbd}
+html[data-theme="dark"] :is(.card,.btn,.tag,.shot){background:#0d0d0d}
+html[data-theme="dark"] .btn.red{background:var(--red)}
+html[data-theme="dark"] .card{box-shadow:7px 7px 0 #3a3a3a}
+html[data-theme="dark"] .card:hover{box-shadow:9px 9px 0 #3a3a3a}
+html[data-theme="dark"] .card.ink{background:#161616;box-shadow:7px 7px 0 var(--blue)}
+html[data-theme="dark"] .card.ink:hover{box-shadow:9px 9px 0 var(--blue)}
+html[data-theme="dark"] .btn{box-shadow:5px 5px 0 #3a3a3a}
+html[data-theme="dark"] .btn:hover{box-shadow:7px 7px 0 #3a3a3a}
+html[data-theme="dark"] .btn:active{box-shadow:2px 2px 0 #3a3a3a}
+html[data-theme="dark"] .dark,html[data-theme="dark"] .dark .tag{background:#070707}
+html[data-theme="dark"] .media{border-top-color:#444}
+html[data-theme="dark"] .bar{background:#111}
+html[data-theme="dark"] .btn.off{background:#161616;color:#888;border-color:#555}
+html[data-theme="dark"] .logo-big{filter:invert(1)}
+html[data-theme="dark"] .topbar{border-bottom:1px solid #222}
+html[data-theme="dark"] .theme .i-sun{display:block}
+html[data-theme="dark"] .theme .i-moon{display:none}
+
+/* MrBon Virus jumpscare */
+.bear{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.redout{position:fixed;inset:0;z-index:1001;background:#f00;opacity:0;visibility:hidden;pointer-events:none}
+.redout.on{visibility:visible}
+.scare{position:fixed;inset:0;z-index:1002;display:flex;align-items:center;justify-content:center;overflow:hidden;visibility:hidden;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.72) 0%,rgba(0,0,0,.25) 75%)}
+.scare.on{visibility:visible;pointer-events:auto}
+.scare img{height:68vh;max-width:96vw;object-fit:contain;transform:scale(1.55);transform-origin:50% 55%}
+.scare.on img{animation:virus .27s cubic-bezier(.15,.85,.25,1) both,shake .09s linear .27s infinite}
+@keyframes virus{
+  0%{transform:translate(0,0) scale(.2) rotate(-3deg)}
+  22%{transform:translate(-4vw,1vh) scale(.7) rotate(2deg)}
+  45%{transform:translate(5vw,-2vh) scale(1) rotate(-2deg)}
+  70%{transform:translate(-3vw,2vh) scale(1.3) rotate(3deg)}
+  100%{transform:translate(0,0) scale(1.55) rotate(0)}
 }
-
-.phs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
-.phs button{padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:#2b3160;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.phs button.on{background:#fff;color:#10101a;border-color:#fff}
-
-svg.clk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.clkw{position:relative}.clkw img{display:block;width:100%}
-.ph svg.clk{opacity:0;transition:opacity .25s}.ph img.ld~svg.clk{opacity:1}
-.card.mrstar{--c:#ffd400;--g:#2f6bffcc}
-.card.mrstar .ring::before{background:linear-gradient(90deg,#ffd400,#2f6bff,#ffd400,#2f6bff,#ffd400,#2f6bff,#ffd400)}
-.card.mrstar .ph{isolation:isolate}
-.card.mrstar .ph img{position:relative;z-index:1;mix-blend-mode:multiply}
-.card.mrstar .nm{background:linear-gradient(90deg,#ffd400,#6fb3ff,#ffd400);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card.mrstar .rb{background:linear-gradient(90deg,#ffd400,#8cc4ff,#ffd400);color:#06122e}
-
-footer .flogo{display:inline-block;line-height:0}footer .flogo img{width:130px;height:auto;display:block}
-
-.stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px;animation:fade 1s .9s both}
-.stats span{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:600}
-.stats b{color:#ffd86b;font-size:16px}
-.fabs{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;gap:10px}
-.fab{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:linear-gradient(135deg,#5b6cff,#8a4dff);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
-.fab:active{transform:scale(.92)}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.hero img.wm{animation:pop 1s ease both,floaty 6s ease-in-out 1s infinite;filter:drop-shadow(0 0 22px rgba(110,130,255,.45))}
-.card .in{-webkit-tap-highlight-color:transparent}.card:active{transform:scale(.97)}
-.det .row .btn{min-width:44px;justify-content:center}
-@media (prefers-reduced-motion:reduce){.hero img.wm{animation:none}}
+@keyframes shake{
+  0%{transform:translate(0,0) scale(1.55) rotate(0)}
+  25%{transform:translate(-1.2vw,.8vh) scale(1.58) rotate(-1deg)}
+  50%{transform:translate(1.4vw,-.9vh) scale(1.55) rotate(1deg)}
+  75%{transform:translate(-.8vw,-.6vh) scale(1.6) rotate(-.6deg)}
+  100%{transform:translate(1vw,.9vh) scale(1.56) rotate(.8deg)}
+}
 </style>
 </head>
 <body>
-<div class="bgfx" aria-hidden="true"></div>
-<div class="top"><button class="btn sm" id="bCred" type="button">Credits</button><a class="btn sm" id="bApk" href="WikipediaBon.apk" download title="Download the Android app (recommended — read offline)">⬇ APK</a><button class="btn" id="bLang" aria-label="Language"><span id="lgFlag" class="fl"></span><span id="lgCode" class="notranslate">EN</span> ▾</button></div>
+<div class="progress" id="progress"></div>
 
-<section class="hero">
-  <img class="wm" alt="WikipediaBon" src="wikipediabon-logo.png" width="2000" height="302" fetchpriority="high" decoding="async">
-  <div class="src notranslate">Source: WikipediaBon — <a href="https://wikipediabon.com/" target="_blank" rel="noopener">wikipediabon.com</a></div>
-  <p>The encyclopedia of MrBon characters</p>
-  <div class="stats" id="stats"></div>
-  <div class="down"><a href="#gallery" aria-label="Scroll to characters">↓</a></div>
+<header class="topbar" id="nav">
+  <a class="brand" href="#top"><img src="logo-white.png" width="44" height="40" alt=""><span>MrBon StudioX</span></a>
+  <div class="tools">
+    <button class="theme" id="theme" type="button" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="menu" id="menu">
+    <div class="mgrid"><a href="#top">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#ironturbomax">IronTurboMax</a><a href="#downloads">Downloads</a></div>
+    <a href="MrBon_StudioX.apk" download><strong>Download</strong><span>Get the Android app</span></a>
+    <a href="https://discord.gg/MED4eb9MPr" target="_blank" rel="noopener"><strong>Help</strong><span>Need help? Join our Discord</span></a>
+    <a href="https://mrbonstudiox.github.io/MrBonTikTok/" target="_blank" rel="noopener"><strong>Join Profile</strong><span>Our TikTok</span></a>
+    <a class="mi" href="https://mrbonstudiox.github.io/WikipediaBon/" target="_blank" rel="noopener"><img src="mrbon-face.png" width="40" height="40" alt=""><div class="mt"><strong>WikipediaBon</strong><span>Search info about MrBon</span></div></a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <canvas class="space" id="space" aria-hidden="true"></canvas>
+  <img class="logo-big" src="studio-t.png" width="900" height="835" alt="MrBon StudioX logo">
+  <h1 class="typed" aria-label="MrBon StudioX"><span id="typed"></span><span class="caret"></span></h1>
+  <div class="cta">
+    <a class="btn" href="#projects">See the projects</a>
+  </div>
 </section>
 
-<main id="gallery">
-  <h2>Characters</h2>
-  <p class="sub">Tap a card to read its description.</p>
-  <div class="srch"><input id="q" type="search" placeholder="Search characters…" aria-label="Search characters" autocomplete="off"><span id="cnt"></span></div>
-  <div class="legend" id="legend"></div>
-  <div class="grid" id="grid"></div>
+<section id="about">
+  <div class="wrap reveal">
+    <span class="tag">About</span>
+    <h2>MrBon Studio X</h2>
+    <p class="lead">An independent game studio.</p>
+    <div class="cols">
+      <div>
+        <p>The studio is named after its first character: MrBon, a pixel-art teddy bear with a blue collar who is a lot less friendly than he looks.</p>
+        <p>We make original games, characters and worlds, and try out odd ideas along the way. Survive from MrBon is our first game and it isn&rsquo;t available yet. BonSquad is a test game you can already try on Roblox.</p>
+        <p>The characters, worlds and ideas here are our own.</p>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h3>What we work on</h3>
+          <ul class="plist"><li>Games</li><li>Original characters &amp; universes</li><li>Interactive experiences</li><li>Creative experiments</li></ul>
+        </div>
+        <div class="card ink">
+          <h3>The idea</h3>
+          <p>Every project here started as an idea. The goal is simple: turn ideas into things you can actually play.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="projects">
+  <div class="wrap">
+    <div class="reveal"><span class="tag">Projects</span><h2>What we&rsquo;re making</h2></div>
+    <div class="grid reveal">
+      <article class="card proj">
+        <div class="art"><img class="bear" id="bear" src="bear.png" width="106" height="190" alt="MrBon the bear" draggable="false"></div>
+        <span class="badge">Still unavailable</span>
+        <h3>Survive from MrBon</h3>
+        <p>A 2D survival horror game with one rule: don&rsquo;t be in the room when the door gives way. You get 30 seconds to lock yourself in and reinforce the door. Then MrBon comes looking. He picks a locked door and starts breaking it down. Hurt him enough and he retreats to heal, but he always comes back.</p>
+        <div class="media" data-project="sfm"></div>
+      </article>
+      <article class="card proj">
+        <div class="art"><img class="bs" src="bonsquad.jpg" width="900" height="335" alt="BonSquad logo" loading="lazy" decoding="async"></div>
+        <span class="badge">Test game &middot; Roblox</span>
+        <h3>BonSquad</h3>
+        <p>A Roblox game from MrBon StudioX. You can recognise it by the logo: a smiling bomb-bear with a fuse, built in a hand-made clay style with icy blue letters.</p>
+        <div class="warn" role="note"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 21h20z"/><path d="M12 10v5M12 18v.5"/></svg><p><strong>Warning:</strong> this game is age-restricted &mdash; 16+ only. This is a test game.</p></div>
+        <a class="btn red" href="https://www.roblox.com/games/115736954667843/BonSquad#!/game-instances" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg> Play Roblox</a>
+        <div class="media" data-project="bonsquad"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="wikipediabon">
+  <div class="wrap reveal">
+    <span class="tag">Wiki</span>
+    <div class="card wiki">
+      <img class="wiki-banner" src="wikipediabon.jpg" width="1200" height="678" alt="WikipediaBon logo" loading="lazy" decoding="async">
+      <div class="wiki-body">
+        <p>Search for information about MrBon through WikipediaBon and you&rsquo;ll get a result.</p>
+        <a class="btn red" href="https://mrbonstudiox.github.io/WikipediaBon/" target="_blank" rel="noopener">Open WikipediaBon</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="ironturbomax">
+  <div class="wrap iron reveal">
+    <div class="shield"><img src="ironturbomax.png" width="476" height="700" alt="IronTurboMax logo"></div>
+    <div class="iron-info">
+      <span class="tag">IronTurboMax</span>
+      <h2>Something broke? Tell us.</h2>
+      <p>IronTurboMax is the studio&rsquo;s security and support side. It exists to help protect against exploits, hackers and other threats, and to help when something simply doesn&rsquo;t work.</p>
+      <div class="tags"><span>Exploits</span><span>Hackers</span><span>Technical problems</span></div>
+      <ol class="steps">
+        <li>Join our official Discord server.</li>
+        <li>Tell us what happened: what you did, what you saw, and a screenshot if you have one.</li>
+        <li>The support team answers you there.</li>
+      </ol>
+      <a class="btn" href="https://discord.gg/MED4eb9MPr" target="_blank" rel="noopener">Get help on Discord</a>
+      <p class="fix">IronTurboMax &mdash; Fixing Problems</p>
+    </div>
+  </div>
+</section>
+
+<section id="downloads">
+  <div class="wrap">
+    <div class="reveal"><span class="tag">Download</span><h2>Downloads</h2></div>
+    <div class="card dl-card reveal" style="margin-top:32px">
+      <div><h3>Survive from MrBon</h3><p>2D survival horror &middot; PC</p></div>
+      <span class="btn off" aria-disabled="true">Still unavailable</span>
+    </div>
+    <div class="card app-card reveal">
+      <span class="rec">Recommended!</span>
+      <p class="app-lead">Downloading an app to find something is easier than opening a browser and entering a link.</p>
+      <div class="app-row">
+        <div class="app-id">
+          <img class="app-icon" src="studio-t.png" width="72" height="72" alt="MrBon StudioX app icon" onerror="this.onerror=null;this.src='studio.png'">
+          <div><h3>MrBon StudioX app</h3><p>Android &middot; APK &middot; 5.8 MB</p></div>
+        </div>
+        <a class="btn red" href="MrBon_StudioX.apk" download><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg> Download</a>
+      </div>
+      <p class="note">Android may ask you to allow installing apps from your browser.</p>
+    </div>
+    <p class="note reveal">Something wrong with the download or the game? <a href="https://discord.gg/MED4eb9MPr" target="_blank" rel="noopener">Ask on Discord</a>.</p>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  <a class="flogo" href="https://mrbonstudiox.github.io/MrBon.StudioX/" target="_blank" rel="noopener" aria-label="MrBon StudioX"><img alt="MrBon StudioX" src="mrbon-studiox.png" width="130" height="130" decoding="async"></a>
-  <p>Created by MrBon StudioX.</p>
-  <p class="apkp" id="apkNote">📱 Recommended: install the Android app to read offline. <a href="WikipediaBon.apk" download>Download APK</a></p>
+  <div class="wrap foot">
+    <div><strong>MrBon StudioX</strong><small>Independent game studio</small></div>
+    <div class="soc">
+      <a class="social" href="https://discord.gg/MED4eb9MPr" target="_blank" rel="noopener" aria-label="Discord"><img src="discord.png" width="50" height="38" alt=""></a>
+      <a class="social" href="https://mrbonstudiox.github.io/MrBonTikTok/" target="_blank" rel="noopener" aria-label="TikTok"><img src="tiktok.png" width="38" height="38" alt=""></a>
+    </div>
+    <span class="by px">asadullahexe</span>
+  </div>
 </footer>
 
-<div class="ov" id="ovDet" hidden><div class="box det" id="det"></div></div>
-<div class="ov" id="ovCred" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="credT">
-  <h3 id="credT">Credits</h3>
-  <ul class="cred">
-    <li><small>Creator and founder</small><span class="notranslate">Asadullah Elchoev</span></li>
-    <li><small>Studio</small><a class="notranslate" href="https://mrbonstudiox.github.io/MrBon.StudioX/" target="_blank" rel="noopener">MrBon StudioX</a></li>
-    <li><small>Encyclopedia</small><span class="notranslate">WikipediaBon</span></li>
-    <li><small>Official website</small><a class="notranslate" href="https://wikipediabon.com/" target="_blank" rel="noopener">https://wikipediabon.com/</a></li>
-  </ul>
-  <div class="row"><button class="btn" id="credClose" type="button">Close</button></div>
-</div></div>
-<div class="ov" id="ovLang" hidden><div class="box notranslate">
-  <h3>🌐 Language</h3>
-  <input id="lgQ" type="search" placeholder="Search language…" autocomplete="off" aria-label="Search language">
-  <div class="lgl" id="lgList"></div>
-  <div class="row"><button class="btn" id="lgClose">Close</button></div>
-</div></div>
-<div id="offbar" class="offbar notranslate" role="status" hidden></div>
-<div class="ov" id="ovOff" hidden><div class="box offbox notranslate">
-  <img class="offimg" src="no-internet.png" alt="No internet" width="700" height="576" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-  <svg hidden viewBox="0 0 64 64" fill="none" stroke="#ffb03c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24c13-12 39-12 52 0M15 33c9-8 25-8 34 0M24 42c5-4 11-4 16 0"/><circle cx="32" cy="51" r="2.5" fill="#ffb03c"/><path d="M8 8l48 48" stroke="#ff5a5a"/></svg>
-  <h3>No internet connection</h3>
-  <div class="ru">Нет подключения к интернету</div>
-  <p id="offWhy">You can keep reading characters that are already loaded.<br>Вы можете читать уже загруженное.</p>
-  <div class="row"><button class="btn" id="offRetry">Try again</button><button class="btn pri" id="offOk" style="background:linear-gradient(135deg,rgba(255,196,120,.9),rgba(224,150,70,.75));color:#2a1604">OK</button></div>
-</div></div>
-<div id="scare" hidden></div>
-<div id="chefsay" class="notranslate" aria-hidden="true"><div class="cb"><span>Bon<br>appétit!</span></div><img src="chef-bon-hi.png" alt="" decoding="async" onerror="this.hidden=true"></div>
-<div class="fabs"><button class="fab" id="fabTop" type="button" aria-label="Back to top" hidden>↑</button><button class="fab" id="fabRand" type="button" aria-label="Random character" title="Random character">🎲</button></div>
-<div id="toast" role="status"></div>
+<div class="lightbox" id="lightbox" aria-hidden="true"><img alt=""></div>
+<div class="scare" id="scare" aria-hidden="true"><img src="scare.png" alt="" draggable="false" decoding="async"></div>
+<div class="redout" id="redout" aria-hidden="true"></div>
+<audio id="scream" src="scream.mp3" preload="auto"></audio>
 
 <script>
-/* ---- media files: everything lives in the images/ and  folders ---- */
-const IMG={"mrbon-gold":"Character/mrbon-gold.png","mrbon-diamond":"Character/mrbon-diamond.png","mrbon-emerald":"Character/mrbon-emerald.png","mrbon-ruby":"Character/mrbon-ruby.png","project-bon":"Character/project-bon.png","missbin":"Character/missbin.png","mrbon-skeleton":"Character/mrbon-skeleton.png","blood-panda-bon":"Character/blood-panda-bon.png","slayer-bon":"Character/slayer-bon.png","disco-bon-red":"Character/disco-bon-red.png","disco-bon-orange":"Character/disco-bon-orange.png","disco-bon-yellow":"Character/disco-bon-yellow.png","disco-bon-green":"Character/disco-bon-green.png","disco-bon-cyan":"Character/disco-bon-cyan.png","disco-bon-blue":"Character/disco-bon-blue.png","disco-bon-purple":"Character/disco-bon-purple.png","disco-bon-pink":"Character/disco-bon-pink.png","clock-bon":"Character/clock-bon.png","mrbon-star":"Character/mrbon-star.png","plant-bon":"Character/plant-bon.png","mrbon-glitch":"Character/mrbon-glitch.png","alien-bon":"Character/alien-bon.png","robon-phase-1-5":"Character/robon-phase-1-5.png","mrbon-plushie":"Character/mrbon-plushie.png","skateboard-bon":"Character/skateboard-bon.png","boxing-bon":"Character/boxing-bon.png","chef-bon":"Character/chef-bon.png","general-bon":"Character/general-bon.png","mini-bon": "Character/mini-bon.png", "bon-saw": "Character/bon-saw.png", "mrbon-bee": "Character/mrbon-bee.png", "mrbon-toxic": "Character/MrBon-Toxic.png", "cartoon-bon": "Character/Cartoon-Bon.png", "bonsquad": "Character/BonSquad.png", "mrbon-galaxy": "Character/mrbon-galaxy.png", "no-results": "no-results.png", "mrbonai": "Character/mrbonai.png", "mrbon-studiox": "Character/mrbon-studiox.png", "super-massive-black-hole-bon": "Character/super-massive-black-hole-bon.png", "virus-head": "mrbon-virus-head.png", "moon-bon": "Character/moon-bon.png", "moon-blood-bon": "Character/moon-blood-bon.png", "mrbon-exe": "Character/mrbon-exe.png", "mrbon-exeller": "Character/mrbon-exeller.png", "mrbon-virus": "Character/mrbon-virus.png", "mrbon-smile": "Character/mrbon-smile.png", "panda-bon": "Character/panda-bon.png", "black-bon": "Character/black-bon.png", "mrbon": "Character/mrbon.png", "mrbons": "Character/mrbons.png", "mrbonv": "Character/mrbonv.png", "mrbonx": "Character/mrbonx.png", "polar-bon": "Character/polar-bon.png", "black-hole-bon": "Character/black-hole-bon.png", "mrbon-ghost": "Character/mrbon-ghost.png", "spooky-bon": "Character/spooky-bon.png", "festive-bon": "Character/festive-bon.png", "mrbon-shadow": "Character/mrbon-shadow.png", "mrbon-void": "Character/mrbon-void.png"};
-const SCREAM="scream.mp3";
-const MEDIA={
-"virus-jump":{a:"virus-1-second-jumpscare.mp3",pk:[43, 100, 94, 87, 86, 93, 92, 92, 86, 92, 90, 91, 89, 90, 83, 93, 91, 83, 96, 94, 86, 92, 85, 88, 92, 93, 91, 83],d:1.4},
-"virus-sound":{a:"virus-1-minute-sound.mp3",pk:[99, 100, 99, 98, 100, 98, 99, 99, 100, 85, 100, 100, 96, 100, 100, 100, 99, 99, 91, 100, 99, 96, 99, 100, 100, 86, 99, 100, 93, 100, 100, 100, 99, 100, 92, 100, 99, 98, 99, 100, 99, 96, 100, 100, 96, 100, 100, 100, 100, 99, 85, 100, 98, 98, 100, 100, 100, 96, 100, 99, 98, 99, 100, 99, 99, 100, 94, 99, 97, 98, 99, 100],d:60}};
-</script>
-<script>
-"use strict";
-const $=id=>document.getElementById(id);
-/* attribution line shown under every image (never duplicated) */
-function srcLine(){const d=document.createElement("div");d.className="src notranslate";d.append("Source: WikipediaBon — ");
-  const a=document.createElement("a");a.href="https://wikipediabon.com/";a.target="_blank";a.rel="noopener";a.textContent="wikipediabon.com";
-  a.addEventListener("click",e=>e.stopPropagation());d.appendChild(a);return d}
-function attrib(img){const n=img.nextElementSibling;if(n&&n.classList.contains("src"))return;img.after(srcLine())}
-const RAR=["Rare","Super Rare","Epic","Mythic","Legendary","BonMax","Secret","BonULTRA","Developer"];
-const slug=r=>"r-"+r.toLowerCase().replace(/\s+/g,"-");
-const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3200)}
-const show=id=>$(id).hidden=false,hide=id=>$(id).hidden=true;
-document.querySelectorAll(".ov").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.hidden=true}));
-addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".ov").forEach(o=>o.hidden=true)});
 
-/* ---- characters: add new ones in BUILTIN below (copy a line) ---- */
-const MRBON={id:"builtin-mrbon",builtin:true,name:"MrBon",rarity:"Original",photoURL:IMG["mrbon"],aka:"MrBon Gold Diamond Emerald Ruby Gem",pd:0,gemTabs:true,phases:[{t:"Original",n:"MrBon",img:IMG["mrbon"],d:"="},{t:"Gold",n:"MrBon Gold",img:IMG["mrbon-gold"],d:"Unknown."},{t:"Diamond",n:"MrBon Diamond",img:IMG["mrbon-diamond"],d:"Unknown."},{t:"Emerald",n:"MrBon Emerald",img:IMG["mrbon-emerald"],d:"Unknown."},{t:"Ruby",n:"MrBon Ruby",img:IMG["mrbon-ruby"],d:"Unknown."}],description:`# MrBon — History and Origin
-
-# Origin
-
-MrBon is an original fictional character from the Nightmare universe, created by Asadullah Elchoev.
-
-The character was originally called Buggy, but later received the name MrBon.
-
-According to his story, MrBon was born on July 20, 2000, in Chechnya. He had no family, and under unknown circumstances he ended up in a forest.
-
-# The event of July 27, 2011
-
-On July 27, 2011, an event took place that changed MrBon's life forever.
-
-While in the forest, he drank water from a river near Toxic. After that, his condition sharply worsened. He fell ill, and his body began to undergo unknown changes.
-
-About 19 hours later, a large-scale transformation took place.
-
-His fur, teeth, body and blood changed. His blood turned dark red. His body became extraordinarily durable and resistant to damage.
-
-This event marked the beginning of a new stage of MrBon's existence.
-
-# Appearance
-
-MrBon has a brown bear appearance. His distinctive feature is a bright blue scarf or collar.
-
-His usual look can seem friendly and relatively calm. However, behind this appearance hides an extremely dangerous creature.
-
-There is also a sinister form of MrBon, with a more frightening look.
-
-# Physical characteristics
-
-According to the character's stats:
-
-- Height: 250 cm.
-- Weight: 950 kg.
-- Speed: 30–40 km/h.
-- Blood: dark red.
-- Skin and body: extremely durable.
-- Teeth and claws: dangerous.
-
-His physical abilities greatly exceed those of an ordinary bear.
-
-# Character and behavior
-
-MrBon has unpredictable behavior.
-
-He can be friendly if he has no tasks or reasons to attack. However, under certain circumstances he is able to switch instantly to aggressive behavior and attack an opponent.
-
-MrBon hardly feels fear. His behavior depends on the situation and circumstances.
-
-# Danger
-
-MrBon is considered one of the most dangerous predators of the Nightmare universe.
-
-His unusual physical durability, aggressive reactions and unpredictable behavior make him an extremely dangerous opponent.
-
-He is not an ordinary bear: the 2011 transformation completely changed his body and made him an unusual creature.
-
-# Conclusion
-
-MrBon is a fictional creature with his own origin story, unusual physiology and an unpredictable character.
-
-His story begins with his birth in 2000 and the key event of July 27, 2011, after which he turned into a dangerous Nightmare predator.`};
-/* ===== BUILT-IN CHARACTERS (edit here): copy a line, change name, rarity, photoURL, description ===== */
-const BUILTIN=[MRBON,
-  {id:"b-polar-bon",builtin:true,name:"Polar Bon",rarity:"Rare",photoURL:IMG["polar-bon"],description:`A polar bear of the MrBon universe: light gray fur and a cyan scarf.`},
-  {id:"b-black-bon",builtin:true,name:"Black Bon",rarity:"Rare",photoURL:IMG["black-bon"],description:`A black bear of the MrBon universe with a yellow scarf.`},
-  {id:"b-mrbonx",builtin:true,name:"MrBonX",rarity:"BonMax",photoURL:IMG["mrbonx"],description:`A bear of the MrBon universe: gray-brown fur, red eyes, a red scarf and a red X mark on the chest.`},
-  {id:"b-mrbonv",builtin:true,name:"MrBonV",rarity:"BonMax",photoURL:IMG["mrbonv"],description:`A light blue bear of the MrBon universe: white eyes, a pale scarf and a white V mark on the chest.`},
-  {id:"b-mrbons",builtin:true,name:"MrBonS",rarity:"BonMax",photoURL:IMG["mrbons"],description:`A green bear of the MrBon universe: a bright green scarf and an S mark on the chest.`},
-  {id:"b-moon-bon",builtin:true,name:"Moon Bon",rarity:"BonMax",photoURL:IMG["moon-bon"],description:`Unknown.`},
-  {id:"b-moon-blood-bon",builtin:true,name:"Moon Blood Bon",rarity:"BonMax",photoURL:IMG["moon-blood-bon"],description:`Unknown.`},
-  {id:"b-panda-bon",builtin:true,name:"Panda Bon",rarity:"Rare",photoURL:IMG["panda-bon"],description:`Unknown.`},
-  {id:"b-alien-bon",builtin:true,name:"Alien Bon",rarity:"Epic",photoURL:IMG["alien-bon"],description:`Alien Bon is a mysterious alien creature with the ability to control the brains of other players.
-
-# Abilities
-
-- Can fully take over a player's brain for 10 seconds.
-- After using the ability, he needs 20 seconds to recharge.
-- There is a 10% chance that the player will die completely because of the effect on the brain.
-
-Alien Bon is a serious threat to everyone who falls under his control.`},
-  {id:"b-mrbon-smile",builtin:true,name:"MrBon Smile",rarity:"Epic",photoURL:IMG["mrbon-smile"],description:`A smiling MrBon who appears in stores every September 19.`},
-  {id:"b-mrbon-exe",builtin:true,name:"MrBon.exe",rarity:"Secret",photoURL:IMG["mrbon-exe"],description:`An .exe program that looks like an application from a computer. It can become stronger if it transforms further. Nothing else is known.`},
-  {id:"b-mrbon-exeller",builtin:true,name:"MrBon Exeller",rarity:"Secret",photoURL:IMG["mrbon-exeller"],description:`The one who wears a broken smiley face. His team is MrBon.exe.`},
-  {id:"b-mrbon-virus",builtin:true,name:"MrBon Virus",rarity:"Secret",photoURL:IMG["mrbon-virus"],description:`A dangerous virus that can infect any device, such as a computer, a laptop or a phone. It cannot be removed; only IronTurboMax can get rid of it, acting as an antivirus. It can also use an ability to fly: flying stars. If you touch one, a download starts and the infection begins and lasts 1 minute. Every 20 seconds it causes a virus glitch.`,fx:"glitch",media:[{t:"1 second JumpScare",k:"virus-jump"},{t:"1:00 Sound",k:"virus-sound"}]},
-  {id:"b-smbb",builtin:true,name:"Super Massive Black Hole Bon",rarity:"BonULTRA",photoURL:IMG["super-massive-black-hole-bon"],description:`Supermassive Black Hole Bon is an extremely rare BonUltra entity in the MrBon universe. It is associated with black holes and possesses extraordinary gravitational power, allowing it to create black holes in multiple locations and gradually absorb players. It is considered impossible to defeat.
-
-# Overview
-
-Attribute | Information
-Name | Supermassive Black Hole Bon
-Classification | BonUltra
-Type | Cosmic Entity / Black Hole
-Rarity | Extremely Rare
-Location | Inside a black hole
-Abilities | Black Hole Creation, Player Absorption, Gravity Manipulation
-Weakness | None known
-Defeatability | Impossible
-Limiting Force | AntiHole
-
-# Description
-
-Supermassive Black Hole Bon is one of the rarest BonUltra entities that can be encountered inside a black hole. Despite its extremely rare appearance, it possesses extraordinary power far beyond that of black holes found in the real universe.
-
-Unlike ordinary black holes, Supermassive Black Hole Bon can create black holes in various locations. These black holes can appear throughout the surrounding environment, making its presence extremely dangerous and unpredictable.
-
-It also possesses the ability to gradually absorb players through its gravitational force. Once a player is affected, they can slowly be pulled toward it and eventually consumed.
-
-# Abilities
-
-## Black Hole Everywhere
-
-Supermassive Black Hole Bon can generate black holes in multiple locations. These black holes may appear throughout the surrounding environment, creating dangerous gravitational zones.
-
-## Player Absorption
-
-It can gradually absorb players using its immense gravitational force. The absorption process can progressively pull a player toward the black hole until they are completely consumed.
-
-## Supermassive Gravity
-
-Its gravitational power is significantly stronger than that of real-life black holes. Its influence is beyond ordinary physical limitations.
-
-## AntiHole
-
-AntiHole is a special force that prevents Supermassive Black Hole Bon from consuming absolutely everything. Despite its immense power, AntiHole acts as a limitation that prevents the complete destruction and absorption of the entire universe.
-
-AntiHole does not make Supermassive Black Hole Bon defeatable. It only prevents its absorption ability from consuming everything without restriction.
-
-# Rarity
-
-Supermassive Black Hole Bon belongs to the BonUltra classification, making it extraordinarily rare. Its appearance is extremely uncommon, even when exploring inside a black hole.
-
-Most players may never encounter it during their exploration of the MrBon universe.
-
-# Defeat
-
-Supermassive Black Hole Bon is impossible to defeat. No known method can destroy it, and its extraordinary abilities make it an unbeatable entity.
-
-It is not considered an ordinary boss that can be defeated through combat. Encountering it is instead considered an extremely dangerous event.
-
-# Trivia
-
-- It is classified as BonUltra.
-- It is extremely rare to encounter.
-- It can be found inside a black hole.
-- Its black holes are significantly more powerful than real-life black holes.
-- It can create black holes in various locations.
-- It can gradually absorb players.
-- It is impossible to defeat.
-- AntiHole prevents it from consuming absolutely everything.
-
-# Summary
-
-Supermassive Black Hole Bon is an extremely rare and undefeatable BonUltra entity possessing immense gravitational power. Its ability to create black holes, absorb players, and influence its surroundings makes it one of the most dangerous entities in the MrBon universe. Although it cannot be defeated, AntiHole prevents it from consuming absolutely everything.`},
-  {id:"b-mrbonai",builtin:true,name:"MrBonAI",rarity:"Mythic",photoURL:IMG["mrbonai"],description:`MrBonAI is an independent artificial intelligence project developed by MrBonSTUDIOX. It is a web-based AI assistant designed to provide users with an interactive conversational experience through a custom interface and backend infrastructure.
-
-MrBonAI integrates Google's Gemini AI models into its system, allowing users to communicate with artificial intelligence, ask questions, receive explanations, generate ideas, and engage in conversations.
-
-# Overview
-
-MrBonAI is designed as a web application accessible through a browser. Its architecture consists of a frontend interface, a backend API powered by Cloudflare Workers, authentication services, and AI integration.
-
-The project aims to provide a simple and accessible AI chat experience while maintaining its own identity, infrastructure, and development ecosystem under the MrBonSTUDIOX brand.
-
-# Technology
-
-MrBonAI uses several technologies:
-
-- Google Gemini — artificial intelligence model used to generate responses.
-- Cloudflare Workers — backend infrastructure responsible for API requests and processing.
-- Supabase — authentication and backend services.
-- Google Authentication — account sign-in functionality.
-- GitHub Pages — hosting of the web interface.
-
-# How it works
-
-Users access MrBonAI through its website and can sign in using their Google account. The application provides a conversational interface where users can submit messages.
-
-When a message is sent, the application communicates with its backend API hosted on Cloudflare Workers. The API processes the request and communicates with the Gemini AI service, which generates a response. The response is then returned to the application and displayed in the chat interface.
-
-Depending on the configuration, users may also provide their own Gemini API key through the application's key settings.
-
-# API
-
-MrBonAI includes its own backend API, which is designed to handle application requests and AI interactions.
-
-The API includes endpoints such as:
-
-- "/api/health" — checks the API's operational status.
-- "/api/chat" — processes conversational requests and returns AI-generated responses.
-
-# Development
-
-MrBonAI is developed and maintained by MrBonSTUDIOX. The project is independently developed and may evolve over time through updates, new features, interface improvements, and changes to its backend architecture.
-
-# Project identity
-
-MrBonAI is part of the MrBonSTUDIOX ecosystem of independent projects. It is a separate AI application and is not itself a character within the fictional MrBon universe.
-
-Website: https://mrbonstudiox.github.io/MrBonAI/
-Developer: MrBonSTUDIOX
-AI provider: Google Gemini
-Backend: Cloudflare Workers
-Authentication and backend services: Supabase`},
-  {id:"b-mrbon-studiox",builtin:true,name:"MrBon StudioX",rarity:"Developer",photoURL:IMG["mrbon-studiox"],description:`MrBonSTUDIOX is an independent creative studio and digital project brand founded by Asadullah Elchoev. The studio is associated with the development of video games, artificial intelligence projects, software, digital creations, and the fictional MrBon universe.
-
-# Overview
-
-MrBonSTUDIOX serves as the umbrella brand for multiple independent projects created by its developer. Its projects include games, AI applications, websites, experimental software, and creative works based on original characters and fictional worlds.
-
-The studio's activities combine game development, programming, digital creativity, artificial intelligence, and worldbuilding.
-
-# Projects
-
-## MrBon Universe
-
-The MrBon universe is an original fictional world featuring MrBon and numerous other characters, creatures, entities, and events. The universe includes different forms and variations of MrBon, powerful cosmic entities, fictional environments, and an expanding mythology.
-
-## BonSquad
-
-BonSquad is a Roblox game project inspired by party-style multiplayer games. It features interactive gameplay mechanics, player combat, grabbing, punching, bombs, movement systems, and planned game modes.
-
-## MrBonAI
-
-MrBonAI is an artificial intelligence web application developed as part of the MrBonSTUDIOX ecosystem. It integrates Google's Gemini AI and uses a custom backend powered by Cloudflare Workers, with Supabase services for authentication and backend functionality.
-
-## MrBonVirus
-
-MrBonVirus is an experimental horror-themed software project intended to simulate a fictional computer-virus experience. The project is designed as entertainment and a fictional simulation rather than software intended to damage real devices.
-
-## Other projects
-
-MrBonSTUDIOX also develops experimental websites, APIs, digital tools, creative concepts, and other independent projects.
-
-# Development
-
-The projects associated with MrBonSTUDIOX are developed independently and may change, expand, or receive new features over time. The studio's work includes experimentation with different technologies, platforms, programming systems, and creative concepts.
-
-# Identity
-
-MrBonSTUDIOX represents the developer's creative identity across multiple platforms and projects. It is associated with the MrBon name, original fictional characters, digital development, and independent creative work.`},
-  {id:"b-mrbon-galaxy",builtin:true,name:"MrBon Galaxy",rarity:"BonULTRA",photoURL:IMG["mrbon-galaxy"],description:`A galactic bear who lives everywhere. His ability is so powerful that he cannot be defeated, and he can also meet SMBB whenever he wants.`,fx:"galaxy"},
-  {id:"b-mrbon-toxic",builtin:true,name:"MrBon Toxic",rarity:"Legendary",photoURL:IMG["mrbon-toxic"],description:`MrBon Toxic is a toxic variant of MrBon, known for his poisonous attacks and glowing appearance. He uses toxic poison to damage opponents over time and leaves a distinctive visual effect on anyone he hits.
-
-# Abilities and Characteristics
-
-- Toxic Punch: When MrBon Toxic hits an opponent, the attack inflicts an additional 5 damage from toxic poison over 3 seconds.
-- Poison Effect: After being hit, the affected player begins to glow slightly, indicating that they have been infected by the toxic poison.
-- Toxic Glow: MrBon Toxic himself has a beautiful, noticeable glow that gives him a unique and visually striking appearance.
-
-# Special Effects
-
-MrBon Toxic's glowing appearance and the subtle glow applied to affected players make his toxic abilities easy to recognize during gameplay.
-
-His combination of poisonous attacks, damage over time, and glowing visual effects makes him a distinctive and dangerous variant of MrBon.`},
-  {id:"b-mrbon-plushie",builtin:true,name:"MrBon Plushie",rarity:"Super Rare",photoURL:IMG["mrbon-plushie"],description:`MrBon Plushie is an unusual teddy bear sewn together from different pieces of old fabric.
-
-Despite his strange appearance, he is very kind and loves to hug. But don't underestimate him! Something unusual is hidden inside this little plush bear.
-
-# Ability
-
-When his health gets low (for example, 20/100), a protection appears and he automatically starts stitching himself up for up to 1 minute.`},
-  {id:"b-cartoon-bon",builtin:true,name:"Cartoon Bon",rarity:"Super Rare",photoURL:IMG["cartoon-bon"],description:`Cartoon Bon is a cartoon-style version of MrBon. He is a funny, entertaining, and playful bear known for his humorous animations, dancing, and exaggerated movements.
-
-Unlike other MrBon variants, Cartoon Bon focuses more on entertainment and comedy than combat.
-
-# Abilities and Characteristics
-
-- Running Speed: Cartoon Bon has a running speed of approximately 5%, making him one of the slowest characters.
-- Jumping Ability: His jumping power is approximately 5%, giving him very limited jumping ability.
-- Attack Damage: His attack damage is approximately 5%, making his attacks relatively weak.
-- Funny Animations: Cartoon Bon features several interesting and humorous animations that make his movements entertaining.
-- Dancing: One of his most recognizable characteristics is his ability to dance. He can perform funny dance animations that make other players laugh.
-
-# Personality and Appearance
-
-Cartoon Bon has a funny cartoon-like personality. He enjoys dancing, making silly movements, and entertaining others.
-
-His animations are designed to give him a humorous personality and make him stand out from other MrBon characters.
-
-# Gameplay
-
-Cartoon Bon is not designed to be a powerful fighter. His low running speed, jumping ability, and attack damage make him more suitable for fun gameplay and entertainment.
-
-His main purpose is to bring laughter and comedy into the MrBon universe.`},
-  {id:"b-bonsquad",builtin:true,name:"BonSquad",rarity:"BonMax",photoURL:IMG["bonsquad"],description:`BonSquad is a special playable character based on MrBon, introduced into the world of BombSquad. After joining the game, MrBon became known as BonSquad.
-
-# Gameplay and Abilities
-
-BombSquad is a popular multiplayer game featuring realistic physics and interactive gameplay. Players can punch, jump, grab other players, pick up bombs, and compete in different game modes.
-
-But what makes BonSquad special?
-
-BonSquad has his own unique abilities:
-
-- Bomb Throwing: BonSquad can throw bombs at opponents.
-- Long Reach: His unusually long body and reach make it easier for him to catch other players.
-- Movement: His movement speed is balanced at approximately 10% of his normal speed, making him a different kind of character to play.
-- Special Visual Effect: A small white-and-blue visual effect may be added to make BonSquad more recognizable.
-
-# Possible BombSquad × BonSquad Collaboration
-
-A possible collaboration between Eric Froemling, the creator of BombSquad, and the MrBon universe could introduce BonSquad as a free playable character.
-
-The proposed event could work like this:
-
-1. Eric Froemling creates a special mini-event in BombSquad.
-2. Players participate in a challenge and earn 3,000 points.
-3. Players must also win the challenge.
-4. Successful players receive a special promotional code.
-5. Players enter the code in the game to unlock BonSquad for free.
-
-Promotional Code Rules:
-
-- Each code is intended for the player who earned it.
-- Players should not share their promotional codes.
-- If a code is shared or lost, the player may have to complete the challenge again.
-- The promotional event would remain available for only two days.
-
-# Collaboration Status
-
-This collaboration is currently only a proposal.
-
-There is no official confirmation that Eric Froemling has accepted the collaboration or that BonSquad will officially appear in BombSquad.
-
-The goal of this proposal is to introduce MrBon to more players, support the popularity of BombSquad, and create an exciting experience for both communities.`},
-  {id:"b-mrbon-bee",builtin:true,name:"MrBon Bee",rarity:"Epic",photoURL:IMG["mrbon-bee"],description:`MrBon Bee is a bee-themed variant of MrBon. He has special flying abilities, can slow down opponents with his attacks, and collects rewards by interacting with flowers.
-
-# Abilities and Characteristics
-
-- Flight Ability: MrBon Bee can fly for up to 15 seconds before his flight ability expires.
-- Reduced Movement Speed: His movement speed is reduced by 20%, making him slower than standard MrBon.
-- Stinging Attack: When MrBon Bee hits another player, their movement speed is reduced by 20%, making it harder for them to escape.
-- Flower Collection: When MrBon Bee touches a flower, he receives a reward of 50 coins.
-
-# Special Features
-
-MrBon Bee combines flight, opponent-slowing attacks, and flower collection. His ability to collect coins from flowers gives players an additional reason to explore the environment.
-
-# Gameplay Strategy
-
-Players can use MrBon Bee's flight ability to reach different areas, collect flowers for coins, and slow down opponents with his attacks.
-
-However, his reduced movement speed and limited 15-second flight duration require careful use of his abilities.`},
-  {id:"b-black-hole-bon",builtin:true,name:"Black Hole Bon",rarity:"Legendary",photoURL:IMG["black-hole-bon"],description:`A black entity that can slow down all players and begins to slowly devour them.`},
-  {id:"b-mrbon-ghost",builtin:true,name:"MrBon Ghost",rarity:"Secret",photoURL:IMG["mrbon-ghost"],description:`Allows him to pass through walls and to control a player for 20 seconds.`},
-  {id:"b-skateboard-bon",builtin:true,name:"Skateboard Bon",rarity:"Legendary",photoURL:IMG["skateboard-bon"],description:`Skateboard Bon is the silliest character in the game. At school he constantly gets bad grades and doesn't like studying at all.
-
-But he is a real street kid! He loves skateboarding and listening to rock music. When he was 16 years old, he got especially into Rock Star.
-
-# Ability: Skate Rush
-
-Skateboard Bon takes out his skateboard and starts skating fast.
-
-- Speed increases by 20%.
-- If he crashes into another player at high speed, he deals damage to them.
-- On a hit, the opponent temporarily loses 20% of their vision.
-
-# Main Feature
-
-He may be a failing student at school, but on a skateboard he is a true master!`},
-  {id:"b-boxing-bon",builtin:true,name:"Boxing Bon",rarity:"Legendary",photoURL:IMG["boxing-bon"],description:`Boxing Bon trained every day to become even stronger. He constantly took part in fights and competitions, defeated his opponents and gradually became a real champion.
-
-He lives in a cold and lonely place in Dagestan. Despite the loneliness and harsh conditions, he never gives up and keeps training.
-
-# Ability: Spinning Power
-
-Boxing Bon starts spinning quickly, building up energy for a powerful punch.
-
-- Punch power increases by 50%.
-- He becomes much harder to defeat.
-- After charging, he delivers a crushing blow to the opponent.`},
-  {id:"b-spooky-bon",builtin:true,name:"Spooky Bon",rarity:"Legendary",photoURL:IMG["spooky-bon"],description:`Appears in stores every October.
-
-# Ability
-
-He stretches his arm out powerfully and deals up to 40% damage at most.`},
-  {id:"b-festive-bon",builtin:true,name:"Festive Bon",rarity:"Mythic",photoURL:IMG["festive-bon"],description:`Appears in stores every December.
-
-# Ability
-
-He can freeze a player for 7 seconds and can throw snowballs.`},
-  {id:"b-mrbon-shadow",builtin:true,name:"MrBon Shadow",rarity:"Secret",photoURL:IMG["mrbon-shadow"],description:`He can easily hear a player's heartbeat. He can also teleport to any place, and he runs fast.`},
-  {id:"b-mrbon-void",builtin:true,name:"MrBon Void",rarity:"BonULTRA",photoURL:IMG["mrbon-void"],description:`MrBon Void is an extremely rare and dangerous entity from the MrBon universe. He represents a catastrophic force associated with destruction, darkness, and immense power. His appearance signals the beginning of a major disaster.
-
-MrBon Void is not an ordinary character. Players cannot summon him normally. He requires a special summoning ritual involving mysterious cubes and a real skull.
-
-# Appearance
-
-MrBon Void has a dark, skeletal bear-like head with glowing purple eyes, a cracked skull, and a frightening mouth filled with sharp teeth.
-
-His body is extremely unusual, featuring long arms, claw-like hands, and a dark, shadow-like lower body. A glowing purple symbol is visible on his chest.
-
-His entire appearance is surrounded by a dark and mysterious atmosphere.
-
-# Summoning Ritual
-
-MrBon Void cannot be summoned using ordinary methods. Players must perform a special ritual:
-
-1. Find the required mysterious cubes.
-2. Place a real skull head in the designated location.
-3. Activate the special summoning process.
-4. Powerful lightning begins striking the area.
-5. Thick smoke appears around the ritual location.
-6. After the lightning and smoke, MrBon Void finally appears.
-
-His arrival marks the beginning of a catastrophic event.
-
-# Abilities and Powers
-
-- Chain Capture: When a player gets close to MrBon Void, he can immediately use mysterious chains to capture them.
-- Chain Damage: After capturing a player, MrBon Void inflicts damage using his chains.
-- Destructive Power: MrBon Void possesses enormous power and is associated with catastrophic destruction.
-- Summoning Power: His appearance requires a special ritual involving cubes, a skull, lightning, and smoke.
-- Unbeatable Entity: MrBon Void cannot be defeated by ordinary players. He is considered an unbeatable entity.
-
-# MrBon HeadVoid – His Assistant
-
-MrBon HeadVoid is the mysterious assistant of MrBon Void. He has a large purple bear-like head with glowing purple eyes and an enormous mouth filled with sharp, jagged teeth.
-
-Unlike MrBon Void, MrBon HeadVoid appears primarily as a giant floating head.
-
-## Abilities
-
-- Head Attack: MrBon HeadVoid can attack players using his enormous head.
-- Combined Attack: MrBon Void can summon or work together with MrBon HeadVoid to attack players.
-- Support: MrBon HeadVoid assists MrBon Void during encounters and makes the situation even more dangerous.
-
-# Combined Power
-
-When MrBon Void and MrBon HeadVoid fight together, they become an extremely dangerous combination.
-
-MrBon Void uses his chains to capture nearby players, while MrBon HeadVoid assists with additional attacks.
-
-Their combined presence makes escaping extremely difficult.
-
-# Rarity and Difficulty
-
-MrBon Void is one of the rarest and most dangerous entities in the MrBon universe.
-
-- Rarity: Extremely rare.
-- Summoning: Requires a special ritual.
-- Difficulty: Extremely dangerous.
-- Can be defeated: No.
-
-MrBon Void is not designed to be an ordinary opponent. His appearance represents a catastrophic event that players are not expected to survive.`,fx:"void"},
-  {id:"b-mini-bon",builtin:true,name:"Mini Bon",rarity:"Super Rare",photoURL:IMG["mini-bon"],description:`A small, cute and friendly bear cub who deals very little damage. However, he can run fast, with 40% speed.`},
-  {id:"b-bon-saw",builtin:true,name:"Bon Saw",rarity:"Secret",photoURL:IMG["bon-saw"],description:`Bon Saw is a terrifying, heavily wounded form of the bear from the MrBon universe. His body is covered in numerous wounds, bloody stains and bandages. He wears dark clothing, and heavy metal chains are draped across his body.
-
-Instead of an ordinary weapon, Bon Saw uses a huge circular saw and a knife. His wide, creepy smile with many sharp teeth makes him even scarier.
-
-# Features
-
-- Vision: partially blind. The chance of complete blindness is 40%.
-- Size: about twice as large as an ordinary MrBon.
-- Weapons: circular saw and knife.
-- Appearance: heavily wounded body, bandages, blood and metal chains.
-
-Bon Saw is one of the most terrifying forms of the bear in the MrBon universe.`},
-  {id:"b-chef-bon",builtin:true,name:"Chef Bon",rarity:"Secret",photoURL:IMG["chef-bon"],description:`Chef Bon is a terrifying chef who works in the kitchen. Unlike an ordinary chef, he has two powerful chainsaws instead of normal hands.
-
-His main purpose is to prepare and deliver orders to customers as quickly as possible. However, behind his chef uniform hides a very dangerous and aggressive creature.
-
-Chef Bon is extremely fast and powerful, making him a serious threat to anyone who gets in his way.
-
-# Abilities
-
-## 1. Super Speed
-
-- Chef Bon can run 40% faster than normal.
-- He uses his incredible speed to deliver customer orders quickly.
-
-## 2. Insanity Mode
-
-- When Chef Bon goes insane, his speed increases to 70%.
-- His behaviour becomes even more aggressive and unpredictable.
-- He becomes much more dangerous.
-
-## 3. Double Chainsaws
-
-- Chef Bon has two chainsaws attached to his arms.
-- He can use them as deadly weapons.
-
-# Personality
-
-Normally focused on delivering orders, but when he becomes insane, he turns into a terrifying and uncontrollable monster.`},
-  {id:"b-robon",builtin:true,name:"Robon Phase 1 and 1.5",rarity:"Secret",photoURL:IMG["robon-phase-1-5"],aka:"Robon Phase 1 Phase 1.5 Phase 2 Phase 3",description:"",
-    phases:[
-      {t:"Phase 1",n:"Robon Phase 1",img:"Character/robon-phase-1.png",d:"@robon.txt?v=1"},
-      {t:"Phase 1.5",n:"Robon Phase 1.5",img:IMG["robon-phase-1-5"],d:"@robon.txt?v=1"},
-      {t:"Phase 2",n:"Robon Phase 2",img:"no-results.png",d:"Information not found"},
-      {t:"Phase 3",n:"Robon Phase 3",img:"no-results.png",d:"Information not found"}]},
-  {id:"b-mrbon-glitch",builtin:true,name:"MrBon Glitch",rarity:"BonMax",fx:"glmax",photoURL:IMG["mrbon-glitch"],description:`MrBon Glitch is an extremely powerful glitch that can infect almost any items, players and other objects.
-
-Its presence can cause severe lag, dropping the game's performance to at least 20 FPS.
-
-On very weak devices the consequences can be even more serious: the game may freeze, crash or close automatically.`},
-  {id:"b-clock-bon",builtin:true,name:"Clock Bon",rarity:"Mythic",clock:true,photoURL:IMG["clock-bon"],description:`# Ability: Time Stop
-
-Clock Bon can stop time across the entire map for 10 seconds. During this time, everything on the map is frozen.
-
-Cooldown: 40 seconds.`},
-  {id:"b-plant-bon",builtin:true,name:"Plant Bin",rarity:"Mythic",photoURL:IMG["plant-bon"],description:`Plant Bin carries an enormous Venus flytrap plant in his hand.
-
-The plant has long, toxic parts that can attack enemies.
-
-# Ability: Toxic Bite
-
-Plant Bin attacks with his giant Venus flytrap, dealing 40% damage.
-
-The poison continues damaging the target for 10 seconds.
-
-Poison Damage: -3 HP per second for 10 seconds.`},
-  {id:"b-mrbon-star",builtin:true,name:"MrBon Star",rarity:"Developer",fx:"mrstar",photoURL:IMG["mrbon-star"],description:`MrBon Star is an exclusive character that can only be obtained using a special promo code. The promo code is available to players who have paid $20.
-
-# Ability: Falling Star
-
-MrBon Star summons a beautiful falling star that crashes down and deals massive damage.
-
-Damage: 40%, 50%, or 75%.
-
-The ability also creates a beautiful star effect.`},
-  {id:"b-general-bon",builtin:true,name:"General Bon",rarity:"BonMax",photoURL:IMG["general-bon"],description:`General Bon is a metallic robot with powerful energy weapons and high-tech abilities.
-
-# Appearance
-
-General Bon has a metallic body, glowing goggles and sharp teeth. In his hands are special pistols that can fire not ordinary bullets, but powerful laser charges. In the center of his chest is a round energy reactor containing enormous energy.
-
-# Abilities
-
-## ESP Vision (See through walls)
-
-General Bon can see opponents even through walls thanks to a special scanning system. This allows him to easily detect and find hidden enemies.
-
-Ability cooldown: 40 seconds.`},
-  {id:"b-disco-bon",builtin:true,name:"Disco Bon",rarity:"BonMax",photoURL:IMG["disco-bon-red"],colors:[IMG["disco-bon-red"],IMG["disco-bon-orange"],IMG["disco-bon-yellow"],IMG["disco-bon-green"],IMG["disco-bon-cyan"],IMG["disco-bon-blue"],IMG["disco-bon-purple"],IMG["disco-bon-pink"]],description:`# Personality
-
-"Time to have fun! Let's fill everything with bright colors, flashing lights, and music. It's time to dance!"
-
-# Ability: Disco Dance
-
-Disco Bon has two ways to make opponents dance:
-
-- Disco Ball: He throws a disco ball that forces enemies to dance for 15 seconds. During this time, they cannot attack or use abilities. They can only walk and jump.
-- Disco Aura: When an enemy gets close to Disco Bon, the same dancing effect activates for 10 seconds. During this time, enemies cannot attack or use abilities. They can only walk and jump.`},
-  {id:"b-blood-panda-bon",builtin:true,name:"Blood Panda Bon",rarity:"Secret",photoURL:IMG["blood-panda-bon"],description:`Unknown.`},
-  {id:"b-slayer-bon",builtin:true,name:"Slayer Bon",rarity:"Secret",photoURL:IMG["slayer-bon"],description:`Unknown.`},
-  {id:"b-missbin",builtin:true,name:"MissBin",rarity:"Original",photoURL:IMG["missbin"],description:`MissBin is a character from the MrBon universe and MrBon's wife.
-
-She has brown fur, round ears, big black eyes with eyelashes and a friendly smile. She wears a purple scarf around her neck.
-
-MissBin has a cute and recognizable look. She is part of MrBon's life and holds a special place in his story.
-
-- Relationship: MrBon's wife.
-- Abilities: none.`},
-  {id:"b-mrbon-skeleton",builtin:true,name:"MrBon Skeleton",rarity:"Super Rare",photoURL:IMG["mrbon-skeleton"],description:`An ordinary skeleton.`},
-  {id:"b-project-bon",builtin:true,name:"Project Bon",rarity:"Legendary",photoURL:IMG["project-bon"],description:`Unknown Project.`},
-];
-
-const ORDER=["Original",...RAR];
-const ALL=BUILTIN.map((c,i)=>[c,i]).sort((a,b)=>{const x=ORDER.indexOf(a[0].rarity),y=ORDER.indexOf(b[0].rarity);return(x<0?99:x)-(y<0?99:y)||a[1]-b[1]}).map(z=>z[0]);
-
-/* ---- visibility: animations only run for cards on screen ---- */
-const io=new IntersectionObserver(es=>es.forEach(x=>{const t=x.target;t.classList.toggle("vis",x.isIntersecting);
-  if(x.isIntersecting&&t.classList.contains("card"))t.classList.add("show");if(t._fx)t._fx.on=x.isIntersecting}),{rootMargin:"200px 0px"});
-
-/* ---- card photos: plain <img> from Character/*.png, loaded only when the card is near the screen ---- */
-const TH=new Map(),thQ=[];let thBusy=0;
-async function mkThumb(src){
-  try{const r=await fetch(src);if(!r.ok)return null;const bm=await createImageBitmap(await r.blob(),{resizeWidth:380,resizeQuality:"medium"});
-    const c=document.createElement("canvas");c.width=bm.width;c.height=bm.height;c.getContext("2d").drawImage(bm,0,0);if(bm.close)bm.close();
-    const b=await new Promise(ok=>c.toBlob(ok,"image/webp",.86));c.width=c.height=0;return b?URL.createObjectURL(b):null}catch(e){return null}}
-function pumpTh(){while(thBusy<2&&thQ.length){const j=thQ.shift();thBusy++;mkThumb(j.src).then(u=>{if(u)TH.set(j.src,u);j.ok(u)}).then(()=>{thBusy--;pumpTh()})}}
-function thumb(src){return TH.has(src)?Promise.resolve(TH.get(src)):new Promise(ok=>{thQ.push({src,ok});pumpTh()})}
-function loadImg(i){if(i.getAttribute("src")||i._ld)return;if(i._cols)i._cols.forEach(u=>thumb(u));const s=i.dataset.src;i._r=0;i._ld=1;
-  i.onload=()=>i.classList.add("ld");
-  i.onerror=()=>{if(!i.getAttribute("src"))return;i._r++;if(i._r===1)i.src=s;else if(i._r===2)i.src=s+"?r="+Date.now()};
-  thumb(s).then(u=>{i._ld=0;i.src=u||s})}
-function unloadImg(i){if(!i.getAttribute("src"))return;i.onload=i.onerror=null;i.classList.remove("ld");i.removeAttribute("src")}
-/* photos load when a card gets close to the screen and then stay (never hidden again) */
-function unloadImg(i){if(!i.getAttribute("src"))return;i.onload=i.onerror=null;i.classList.remove("ld");i.removeAttribute("src")}
-const pio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const i=x.target.querySelector("img[data-src]");if(i)loadImg(i);pio.unobserve(x.target)}),{rootMargin:"700px 0px"});
-
-/* ---- Disco Bon: the photo changes every second (red > orange > yellow > green > cyan > blue > purple > pink > repeat) ---- */
-let discoK=0;
-function discoStep(){
-  if(document.hidden||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  discoK=(discoK+1)%8;
-  document.querySelectorAll(".card.disco.vis img").forEach(i=>{const cols=i._cols;if(!cols||!i.getAttribute("src"))return;const url=cols[discoK],k=discoK;
-    if(TH.has(url))i.src=TH.get(url);else thumb(url).then(u=>{if(k===discoK&&i.isConnected)i.src=u||url})});
-  const d=window._discoDet;if(d&&d.isConnected&&!$("ovDet").hidden)d.src=d._cols[discoK];
-}
-setInterval(discoStep,1000);
-/* ---- canvas effects for BonULTRA cards ---- */
-/* ---- Clock Bon: real local time drawn on his face (HH:MM), updates every minute ---- */
-function nowHM(){const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
-function clockSvg(){const NS="http://www.w3.org/2000/svg",v=document.createElementNS(NS,"svg");
-  v.setAttribute("viewBox","0 0 1500 2000");v.setAttribute("preserveAspectRatio","none");v.setAttribute("class","clk");v.setAttribute("aria-hidden","true");
-  const t=document.createElementNS(NS,"text");
-  [["class","ckt"],["x","460"],["y","497"],["textLength","586"],["lengthAdjust","spacingAndGlyphs"],["fill","#ffff00"],["font-size","222"],["font-weight","900"],["font-family","'Segoe UI',Roboto,Arial,sans-serif"]].forEach(a=>t.setAttribute(a[0],a[1]));
-  t.textContent=nowHM();v.appendChild(t);return v}
-function clockWrap(im){const w=document.createElement("div");w.className="clkw";const v=clockSvg();v.style.opacity=0;v.style.transition="opacity .25s";
-  const on=()=>{v.style.opacity=1};im.addEventListener("load",on);if(im.complete&&im.naturalWidth)on();w.append(im,v);return w}
-setInterval(()=>{if(document.hidden)return;const v=nowHM();document.querySelectorAll(".ckt").forEach(t=>{if(t.textContent!==v)t.textContent=v})},1000);
-const FX=[];
-const FXO={bh:{x:.26,y:.8,core:.1,rmax:.7,tilt:.3,n:70,spd:1.7},gal:{x:.74,y:.72,core:.085,rmax:.34,tilt:.42,n:110,spd:1.5}};
-const GP=["59,107,255","95,208,255","255,95,208","160,75,255"],VC=["95,45,170","35,14,66","150,110,215","70,30,130"];
-function spawn(o,init){const k=Math.pow(Math.random(),1.7);return{a:Math.random()*6.283,r:init?1.1+k*(o.rmax/o.core-1.1):(o.rmax/o.core)*(.75+Math.random()*.25),s:.6+Math.random()*.8,l:.45+Math.random()*.55,w:.8+Math.random()*1.6,ci:Math.floor(Math.random()*4)}}
-function puff(init){return{x:Math.random(),y:init?Math.random()*1.2:1.05+Math.random()*.15,r:.2+Math.random()*.2,g:.02+Math.random()*.03,v:.05+Math.random()*.06,am:.5+Math.random()*.3,ph:Math.random()*6.28,w:.5+Math.random(),dx:.04+Math.random()*.05,c:VC[Math.floor(Math.random()*4)]}}
-function addFx(ph,kind){
-  const cv=document.createElement("canvas");cv.className="bhc";if(kind==="star")ph.insertBefore(cv,ph.firstChild);else ph.appendChild(cv);
-  const f={cv,c:cv.getContext("2d"),kind,o:FXO[kind],t:0,on:true,nx:1.2,wv:[],P:[],S:[]};
-  if(f.o)for(let i=0;i<f.o.n;i++)f.P.push(spawn(f.o,true));
-  if(kind==="void"){for(let i=0;i<16;i++)f.S.push(puff(true));f.nx=.8}
-  if(kind==="star")for(let i=0;i<8;i++)f.S.push(newStar(true));
-  cv._fx=f;FX.push(f);io.observe(cv);
-}
-function newStar(init){return{x:Math.random()*1.3,y:init?Math.random()*1.1:-.12-Math.random()*.3,v:.3+Math.random()*.24,vx:-(.1+Math.random()*.12),r:.026+Math.random()*.02,y2:Math.random()<.5}}
-function starShape(c,x,y,r,rot){c.beginPath();for(let i=0;i<10;i++){const a=rot+i*Math.PI/5-Math.PI/2,k=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*k,y+Math.sin(a)*k)}c.closePath()}
-function starDraw(f,dt){
-  const z=fit(f);if(!z)return;const{W,H,d}=z,c=f.c;f.t+=dt;
-  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#8fc8ff");g.addColorStop(1,"#fff1a6");c.fillStyle=g;c.fillRect(0,0,W,H);
-  for(const s of f.S){s.y+=s.v*dt;s.x+=s.vx*dt;if(s.y>1.12||s.x<-.15)Object.assign(s,newStar(false),{x:.2+Math.random()*1.1});
-    const px=s.x*W,py=s.y*H,tx=-s.vx/s.v,L=H*.2,col=s.y2?"255,196,0":"20,100,255";
-    const tg=c.createLinearGradient(px,py,px+tx*L,py-L);tg.addColorStop(0,"rgba("+col+",.8)");tg.addColorStop(1,"rgba("+col+",0)");
-    c.strokeStyle=tg;c.lineWidth=s.r*W*.5;c.lineCap="round";c.beginPath();c.moveTo(px,py);c.lineTo(px+tx*L,py-L);c.stroke();
-    c.fillStyle="rgb("+col+")";starShape(c,px,py,s.r*W,f.t*2+s.x*9);c.fill()}
-}
-function fit(f){const d=Math.min(devicePixelRatio||1,1.5),W=Math.round(f.cv.clientWidth*d),H=Math.round(f.cv.clientHeight*d);
-  if(!W||!H)return null;if(f.cv.width!==W||f.cv.height!==H){f.cv.width=W;f.cv.height=H}return{W,H,d}}
-function bhDraw(f,dt){
-  const z=fit(f);if(!z)return;const{W,H,d}=z,c=f.c,o=f.o;f.t+=dt;const U=Math.min(W,H),cx=o.x*W,cy=o.y*H,core=o.core*U,rmax=o.rmax*U;
-  c.clearRect(0,0,W,H);
-  const gl=c.createRadialGradient(cx,cy,core*.8,cx,cy,core*4.5);gl.addColorStop(0,"rgba(255,255,255,.4)");gl.addColorStop(1,"rgba(255,255,255,0)");
-  c.fillStyle=gl;c.beginPath();c.arc(cx,cy,core*4.5,0,6.283);c.fill();
-  f.nx-=dt;if(f.nx<=0){f.wv.push(0);f.nx=2.6}
-  c.lineWidth=d*1.5;f.wv=f.wv.filter(w=>w<1).map(w=>{w+=dt*.4;c.strokeStyle="rgba(255,255,255,"+(.5*(1-w))+")";c.beginPath();c.ellipse(cx,cy,core*1.1+w*rmax,(core*1.1+w*rmax)*o.tilt*1.4,0,0,6.283);c.stroke();return w});
-  for(const p of f.P){const om=o.spd*Math.pow(1/p.r,1.2)*p.s;p.a+=om*dt;p.om=om;p.r-=dt*(o.rmax/o.core)*(.03+.06/p.r)*p.s;if(p.r<1.03)Object.assign(p,spawn(o,false))}
-  const pos=(r,a)=>{const s=Math.sin(a);return[cx+r*Math.cos(a),cy+r*s*o.tilt-(s<0?core*1.25*Math.exp(-(r-core)/(core*1.1)):0)]};
-  const pass=fr=>{c.lineCap="round";for(const p of f.P){if((Math.sin(p.a)>=0)!==fr)continue;const r=p.r*core,[x1,y1]=pos(r,p.a),[x0,y0]=pos(r,p.a-p.om*.12);
-    c.strokeStyle="rgba(255,255,255,"+(Math.min(1,.18+.82*Math.pow(1/p.r,.9))*p.l)+")";c.lineWidth=p.w*d*(1+1/p.r);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke()}};
-  pass(false);
-  c.save();c.shadowColor="#fff";c.shadowBlur=core*.8;c.fillStyle="#000";c.beginPath();c.arc(cx,cy,core,0,6.283);c.fill();c.restore();
-  c.strokeStyle="rgba(255,255,255,"+(.85+.15*Math.sin(f.t*3))+")";c.lineWidth=core*.07;c.beginPath();c.arc(cx,cy,core*1.01,0,6.283);c.stroke();
-  c.strokeStyle="rgba(255,255,255,.45)";c.lineWidth=core*.035;c.beginPath();c.arc(cx,cy,core*1.4,Math.PI*1.08,Math.PI*1.92);c.stroke();
-  pass(true);
-}
-function galDraw(f,dt){
-  const z=fit(f);if(!z)return;const{W,H,d}=z,c=f.c,o=f.o;f.t+=dt;const U=Math.min(W,H),cx=o.x*W,cy=o.y*H,core=o.core*U,rmax=o.rmax*U;
-  c.clearRect(0,0,W,H);
-  c.save();c.translate(cx,cy);c.scale(1,o.tilt*1.6);
-  let g=c.createRadialGradient(0,0,0,0,0,rmax*1.1);g.addColorStop(0,"rgba(12,6,70,.95)");g.addColorStop(.55,"rgba(28,10,96,.75)");g.addColorStop(1,"rgba(40,10,110,0)");
-  c.fillStyle=g;c.beginPath();c.arc(0,0,rmax*1.1,0,6.283);c.fill();c.restore();
-  f.nx-=dt;if(f.nx<=0){f.wv.push(0);f.nx=2.6}
-  f.wv=f.wv.filter(w=>w<1).map(w=>{w+=dt*.4;c.strokeStyle="rgba(150,210,255,"+(.7*(1-w))+")";c.lineWidth=1.5*d;c.beginPath();c.ellipse(cx,cy,core*1.2+w*rmax,(core*1.2+w*rmax)*o.tilt*1.4,0,0,6.283);c.stroke();return w});
-  for(const p of f.P){const om=o.spd*Math.pow(1/p.r,1.2)*p.s;p.a+=om*dt;p.om=om;p.r-=dt*(o.rmax/o.core)*(.03+.05/p.r)*p.s;if(p.r<1.05)Object.assign(p,spawn(o,false))}
-  c.lineCap="round";
-  for(const p of f.P){const r=p.r*core,x1=cx+r*Math.cos(p.a),y1=cy+r*Math.sin(p.a)*o.tilt,a0=p.a-p.om*.14,x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0)*o.tilt;
-    c.strokeStyle="rgba("+GP[p.ci]+","+(Math.min(1,.35+.65*Math.pow(1/p.r,.7))*p.l)+")";c.lineWidth=p.w*d*(1+1.2/p.r);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke()}
-  const cg=c.createRadialGradient(cx,cy,0,cx,cy,core*2.4);cg.addColorStop(0,"rgba(255,255,255,1)");cg.addColorStop(.25,"rgba(255,150,230,.9)");cg.addColorStop(.6,"rgba(140,90,255,.45)");cg.addColorStop(1,"rgba(80,60,255,0)");
-  c.fillStyle=cg;c.beginPath();c.ellipse(cx,cy,core*2.4,core*2.4*Math.max(.6,o.tilt*1.5),0,0,6.283);c.fill();
-  for(let i=0;i<12;i++){const a=i*2.4+f.t*.3,r=rmax*(.3+.7*((i*37)%10)/10);c.fillStyle="rgba(255,255,255,"+(.4+.6*Math.abs(Math.sin(f.t*2+i)))+")";c.beginPath();c.arc(cx+r*Math.cos(a),cy+r*Math.sin(a)*o.tilt*1.2,1.4*d,0,6.283);c.fill()}
-}
-function makeBolt(W,H){
-  const pts=[];let x=W*(.15+Math.random()*.7),y=0;const tx=W*(.15+Math.random()*.7),ty=H*(.5+Math.random()*.4),n=12;
-  for(let i=0;i<=n;i++){pts.push([x,y]);x+=(tx-x)/(n-i+1)+(Math.random()-.5)*W*.12;y=ty*(i+1)/n}
-  const br=[];for(let j=0;j<2;j++){const s=pts[2+Math.floor(Math.random()*7)],b=[s];let bx=s[0],by=s[1];for(let i=0;i<4;i++){bx+=(Math.random()-.4)*W*.12;by+=H*.05+Math.random()*H*.04;b.push([bx,by])}br.push(b)}
-  return{pts,br};
-}
-function voidDraw(f,dt){
-  const z=fit(f);if(!z)return;const{W,H,d}=z,c=f.c;f.t+=dt;c.clearRect(0,0,W,H);
-  for(const p of f.S){p.y-=p.v*dt;p.x+=Math.sin(f.t*p.w+p.ph)*p.dx*dt;p.r+=p.g*dt;const pr=(1.1-p.y)/1.3;
-    if(pr>1){Object.assign(p,puff(false));continue}
-    const a=p.am*Math.sin(Math.PI*Math.min(1,Math.max(0,pr))),px=p.x*W,py=p.y*H,r=p.r*W,gr=c.createRadialGradient(px,py,0,px,py,r);
-    gr.addColorStop(0,"rgba("+p.c+","+a+")");gr.addColorStop(1,"rgba("+p.c+",0)");c.fillStyle=gr;c.fillRect(px-r,py-r,r*2,r*2)}
-  f.nx-=dt;if(f.nx<=0&&!reduced){f.bolt=makeBolt(W,H);f.a=1;f.nx=1.4+Math.random()*2.4;f.re=Math.random()<.4?.14:0}
-  if(f.re>0){f.re-=dt;if(f.re<=0&&f.bolt)f.a=.85}
-  if(f.bolt&&f.a>0){
-    f.a-=dt*3;const a=Math.max(0,f.a);
-    c.fillStyle="rgba(190,140,255,"+(.2*a)+")";c.fillRect(0,0,W,H);
-    const line=(pts,k)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()};
-    c.lineJoin="round";c.lineCap="round";
-    [[10,"rgba(150,80,255,"+.35*a+")"],[4,"rgba(205,160,255,"+.7*a+")"],[1.6,"rgba(255,255,255,"+a+")"]].forEach(([w,col])=>{c.lineWidth=w*d;c.strokeStyle=col;line(f.bolt.pts);f.bolt.br.forEach(b=>line(b))});
-  }
-}
-let last=0;
-function tick(ts){requestAnimationFrame(tick);if(document.hidden||!FX.length)return;const dt=(ts-last)/1000;if(dt<.048)return;last=ts;const d=reduced?0:Math.min(dt,.05);
-  for(const f of FX)if(f.on)(f.kind==="bh"?bhDraw:f.kind==="gal"?galDraw:f.kind==="star"?starDraw:voidDraw)(f,d)}
-requestAnimationFrame(tick);
-
-/* ---- gallery ---- */
-let term="",rf="",LIST=[],shown=0;const PAGE=matchMedia("(max-width:520px)").matches?8:6;
-const mio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))more()},{rootMargin:"600px"});
-function card(c){
-  const d=document.createElement("div");d.className="card "+slug(c.rarity)+(c.fx?" "+c.fx:"")+(c.colors?" disco":"");
-  const inn=document.createElement("div");inn.className="in";
-  const ph=document.createElement("div");ph.className="ph";
-  const im=new Image();im.dataset.src=c.photoURL;im.alt=c.name;if(c.colors)im._cols=c.colors;ph.appendChild(im);
-  if(c.clock)ph.appendChild(clockSvg());
-  if(c.fx==="galaxy")addFx(ph,"gal");else if(c.fx==="void")addFx(ph,"void");else if(c.fx==="mrstar")addFx(ph,"star");else if(c.rarity==="BonULTRA")addFx(ph,"bh");
-  const m=document.createElement("div");m.className="meta";
-  const n=document.createElement("div");n.className="nm notranslate";n.textContent=c.name;
-  const r=document.createElement("span");r.className="rb notranslate";r.textContent=c.rarity;
-  m.append(n,r);inn.append(ph,m);inn.onclick=()=>detail(c);const ring=document.createElement("i");ring.className="ring";d.append(ring,inn);io.observe(d);pio.observe(d);return d}
-function build(){
-  const q=term.trim().toLowerCase();
-  LIST=ALL.filter(c=>(!rf||c.rarity===rf)&&(!q||(c.name+" "+c.rarity+" "+(c.aka||"")).toLowerCase().includes(q)));
-  const g=$("grid");g.innerHTML="";FX.length=0;mio.disconnect();shown=0;
-  $("cnt").textContent=(q||rf?"Found: ":"Total: ")+LIST.length;
-  if(!LIST.length){
-    const e=document.createElement("div");e.className="empty";const im=new Image();im.src=IMG["no-results"];im.alt="";im.style.cssText="width:min(260px,70%);height:auto;display:block;margin:0 auto 14px";
-    const p=document.createElement("div");p.textContent="No results found";p.style.cssText="font-weight:800;font-size:19px;color:#fff";
-    const s=document.createElement("div");s.textContent="Try another name or rarity.";e.append(im,srcLine(),p,s);g.appendChild(e);if(TL!=="en")setTimeout(()=>trApply(g),0);return}
-  more();
-}
-function more(){
-  /* shows PAGE (6) more cards each time "Scroll more" is pressed; search and rarity filters always work on ALL characters */
-  const g=$("grid"),w0=$("sent");if(w0)w0.remove();
-  LIST.slice(shown,shown+PAGE).forEach(c=>g.appendChild(card(c)));shown=Math.min(shown+PAGE,LIST.length);
-  if(shown<LIST.length){
-    const w=document.createElement("div");w.id="sent";w.className="moreW";
-    const b=document.createElement("button");b.type="button";b.className="btn more";b.append("Scroll more ");
-    const n=document.createElement("span");n.className="notranslate";n.textContent="("+shown+" / "+LIST.length+")";b.appendChild(n);
-    b.onclick=()=>more();w.appendChild(b);g.appendChild(w)}
-  if(TL!=="en")setTimeout(()=>trApply(g),0);
-}
-$("q").addEventListener("input",e=>{term=e.target.value;build()});
-function legend(){const l=$("legend");l.innerHTML="";RAR.forEach(r=>{const b=document.createElement("button");
-  b.className="chip notranslate t-"+r.toLowerCase().replace(/\s+/g,"-")+(rf===r?" on":"");b.textContent=r;b.setAttribute("aria-pressed",rf===r);
-  b.onclick=()=>{rf=rf===r?"":r;legend();build()};l.appendChild(b)})}
-io.observe($("legend"));
-
-/* ---- character page ---- */
-function rich(text){
-  const box=document.createElement("div");
-  text.split(/\n\s*\n/).forEach(blk=>{
-    const L=blk.split("\n").map(s=>s.trim()).filter(Boolean);if(!L.length)return;
-    const m=L.length===1&&L[0].match(/^(#{1,2}) (.*)/);
-    if(m){const h=document.createElement(m[1]==="#"?"h4":"h5");h.textContent=m[2];box.appendChild(h);return}
-    if(L.length>1&&L.every(s=>s.includes(" | "))){const t=document.createElement("table");L.forEach((s,i)=>{const r=t.insertRow();s.split(" | ").forEach(x=>{const k=document.createElement(i?"td":"th");k.textContent=x;r.appendChild(k)})});box.appendChild(t);return}
-    if(L.length>1&&L.every(s=>/^\d+\. /.test(s))){const u=document.createElement("ol");L.forEach(s=>{const li=document.createElement("li");li.textContent=s.replace(/^\d+\. /,"");u.appendChild(li)});box.appendChild(u);return}
-    if(L.every(s=>/^[-•] /.test(s))){const u=document.createElement("ul");L.forEach(s=>{const li=document.createElement("li");li.textContent=s.slice(2);u.appendChild(li)});box.appendChild(u);return}
-    const p=document.createElement("p");
-    blk.split(/(https?:\/\/[^\s]+)/).forEach(s=>{if(/^https?:\/\//.test(s)){const a=document.createElement("a");a.href=s;a.textContent=s;a.target="_blank";a.rel="noopener";a.style.color="#8fc2ff";p.appendChild(a)}else p.appendChild(document.createTextNode(s))});box.appendChild(p)});
-  return box}
-const PHT=new Map();
-function detail(c){
-  if(c&&c.id==="b-chef-bon"&&window.chefSay)window.chefSay();
-  const b=$("det");b.innerHTML="";
-  const im=new Image();im.src=c.photoURL;im.alt=c.name;im.decoding="async";window._discoDet=c.colors?(im._cols=c.colors,c.colors.forEach(u=>{new Image().src=u}),im):null;const imw=c.clock?clockWrap(im):im;
-  const h=document.createElement("h3");h.textContent=c.name;h.className="notranslate";h.style.margin="14px 0 6px";
-  const r=document.createElement("span");r.className="chip notranslate t-"+c.rarity.toLowerCase().replace(/\s+/g,"-");r.textContent=c.rarity;r.style.display="inline-block";
-  const x=document.createElement("div");x.className="row";x.innerHTML='<button class="btn">Close</button>';x.firstChild.onclick=()=>hide("ovDet");
-  {const pool=LIST.includes(c)?LIST:ALL,ix=pool.indexOf(c),mk=(t,l,fn)=>{const q=document.createElement("button");q.type="button";q.className="btn";q.textContent=t;q.setAttribute("aria-label",l);q.onclick=fn;return q};
-   const sh=mk("Share","Share link",()=>shareChar(c));sh.classList.add("notranslate");
-   if(pool.length>1&&ix>=0)x.prepend(mk("‹","Previous character",()=>detail(pool[(ix-1+pool.length)%pool.length])),sh,mk("›","Next character",()=>detail(pool[(ix+1)%pool.length])));else x.prepend(sh)}
-  let dsc=null;
-  if(c.phases){
-    const tabs=document.createElement("div");tabs.className="phs notranslate"+(c.gemTabs?" gems":"");dsc=document.createElement("div");
-    const bs=c.phases.map((p,k)=>{const t=document.createElement("button");t.type="button";t.textContent=p.t;t.dataset.v=p.t.toLowerCase();t.onclick=()=>setPhase(k);tabs.appendChild(t);return t});
-    const setPhase=k=>{const p=c.phases[k];dsc._k=k;bs.forEach((t,j)=>t.classList.toggle("on",j===k));
-      h.textContent=p.n;im.alt=p.n;im.onerror=()=>{im.onerror=null;im.src="no-results.png"};im.src=p.img;
-      im.style.background=p.img==="no-results.png"?"rgba(255,255,255,.06)":"";
-      const dd=p.d==="="?c.description:p.d;if(dd.charAt(0)==="@"){const f=dd.slice(1);
-        if(PHT.has(f)){dsc.replaceChildren(rich(PHT.get(f)));if(TL!=="en")trApply(dsc)}
-        else{dsc.textContent="Loading…";fetch(f).then(r=>r.ok?r.text():Promise.reject()).then(t=>{PHT.set(f,t);if(dsc._k===k){dsc.replaceChildren(rich(t));if(TL!=="en")trApply(dsc)}}).catch(()=>{if(dsc._k===k)dsc.textContent="Could not load the description. Check your connection."})}
-      }else{dsc.replaceChildren(rich(dd));if(TL!=="en")trApply(dsc)}};
-    b.append(im,tabs,h,r,dsc);setPhase(c.pd!=null?c.pd:1);
-  }else b.append(imw,h,r,rich(c.description||""));
-  if(c.media)b.appendChild(mediaBox(c.media));b.append(x);
-  if(c.rarity==="BonULTRA"&&c.fx!=="galaxy")im.style.background="#000";
-  show("ovDet");b.scrollTop=0;if(b.parentElement)b.parentElement.scrollTop=0;try{history.replaceState(null,"","#"+c.id.replace(/^b-/,""))}catch(e){}armScare(c);if(TL!=="en")trApply(b);
-}
-
-/* ---- MrBon Virus: sounds with waveform ---- */
-const AUDS=[];
-const mmss=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-const audUrl=k=>MEDIA[k].a;
-function stopAud(x){AUDS.forEach(a=>{if(a!==x)a.pause()})}
-function mediaBox(list){
-  AUDS.length=0;
-  const w=document.createElement("div"),h=document.createElement("h4");h.textContent="Sounds";w.appendChild(h);
-  const s=document.createElement("p");s.textContent="Tap play to listen. The bars show how the sound looks. Loud sound.";s.style.color="var(--mut)";w.appendChild(s);
-  list.forEach(m=>{
-    const M=MEDIA[m.k],box=document.createElement("div");box.style.cssText="margin:12px 0;border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:12px;background:#120000";
-    const cap=document.createElement("div");cap.className="notranslate";cap.textContent=m.t;cap.style.cssText="font-weight:800;color:#ff5a5a;margin-bottom:10px";
-    const row=document.createElement("div");row.style.cssText="display:flex;align-items:center;gap:12px";
-    const btn=document.createElement("button");btn.textContent="▶";btn.setAttribute("aria-label","Play "+m.t);btn.style.cssText="flex:none;width:46px;height:46px;border-radius:50%;background:#ff2a2a;color:#fff;font-size:18px";
-    const wf=document.createElement("div");wf.style.cssText="flex:1;min-width:0;height:56px;display:flex;align-items:center;gap:1px;cursor:pointer";
-    const bars=M.pk.map(v=>{const d=document.createElement("div");d.style.cssText="flex:1;min-width:1px;border-radius:2px;background:rgba(255,255,255,.25);height:"+v+"%";wf.appendChild(d);return d});
-    const tm=document.createElement("div");tm.style.cssText="flex:none;font-size:12px;color:var(--mut);min-width:66px;text-align:right";
-    const a=new Audio();a.preload="none";a.src=audUrl(m.k);AUDS.push(a);
-    const paint=()=>{const f=a.duration?a.currentTime/a.duration:0;bars.forEach((d,i)=>d.style.background=i/bars.length<f?"#ff2a2a":"rgba(255,255,255,.25)");tm.textContent=mmss(a.currentTime)+" / "+mmss(a.duration||M.d)};
-    a.addEventListener("timeupdate",paint);a.addEventListener("loadedmetadata",paint);
-    a.addEventListener("play",()=>{btn.textContent="❚❚";stopAud(a)});a.addEventListener("pause",()=>btn.textContent="▶");a.addEventListener("ended",()=>{btn.textContent="▶";a.currentTime=0;paint()});
-    btn.onclick=()=>{a.paused?a.play():a.pause()};
-    wf.onclick=e=>{const r=wf.getBoundingClientRect();if(a.duration)a.currentTime=a.duration*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));paint()};
-    paint();row.append(btn,wf,tm);box.append(cap,row);w.appendChild(box)});
-  return w}
-new MutationObserver(()=>{if($("ovDet").hidden)stopAud()}).observe($("ovDet"),{attributes:true,attributeFilter:["hidden"]});
-
-/* ---- MrBon Virus bonus: jumpscare after 1 minute on the page ---- */
-let scT=null;
-function armScare(c){
-  clearTimeout(scT);
-  if(c.id!=="b-mrbon-virus"||reduced)return;
-  const a=new Audio();a.preload="none";a.src=SCREAM;
-  a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false});
-  scT=setTimeout(()=>{if($("ovDet").hidden)return;scare(a)},60000);
-}
-function scare(a){
-  hide("ovDet");const o=$("scare");o.innerHTML="";
-  const im=document.createElement("img");im.src=IMG["virus-head"];im.alt="";o.appendChild(im);o.className="j";o.hidden=false;
-  let done=false;const end=()=>{if(done)return;done=true;o.hidden=true;o.className="";o.innerHTML="";try{a.pause()}catch(e){}};
-  a.currentTime=0;a.onended=end;a.onerror=end;a.play().catch(()=>setTimeout(end,5000));
-  setTimeout(()=>{if(done)return;o.innerHTML="";o.className="red";
-    o.style.setProperty("--d",((isFinite(a.duration)&&a.duration>1?a.duration:6)-1)+"s");
-    requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("dark")))},1000);
-}
-
-/* ---- languages ---- */
-const LANGS="en|English|English|gb;ru|Русский|Russian|ru;uk|Українська|Ukrainian|ua;es|Español|Spanish|es;pt|Português|Portuguese|br;fr|Français|French|fr;de|Deutsch|German|de;it|Italiano|Italian|it;tr|Türkçe|Turkish|tr;pl|Polski|Polish|pl;nl|Nederlands|Dutch|nl;cs|Čeština|Czech|cz;sv|Svenska|Swedish|se;ro|Română|Romanian|ro;hu|Magyar|Hungarian|hu;el|Ελληνικά|Greek|gr;bg|Български|Bulgarian|bg;sr|Српски|Serbian|rs;hr|Hrvatski|Croatian|hr;sk|Slovenčina|Slovak|sk;fi|Suomi|Finnish|fi;da|Dansk|Danish|dk;no|Norsk|Norwegian|no;iw|עברית|Hebrew|il;ar|العربية|Arabic|sa;fa|فارسی|Persian|ir;hi|हिन्दी|Hindi|in;bn|বাংলা|Bengali|bd;ur|اردو|Urdu|pk;th|ไทย|Thai|th;vi|Tiếng Việt|Vietnamese|vn;id|Bahasa Indonesia|Indonesian|id;ms|Bahasa Melayu|Malay|my;tl|Filipino|Filipino|ph;zh-CN|简体中文|Chinese Simplified|cn;zh-TW|繁體中文|Chinese Traditional|tw;ja|日本語|Japanese|jp;ko|한국어|Korean|kr;kk|Қазақша|Kazakh|kz;uz|Oʻzbekcha|Uzbek|uz;az|Azərbaycanca|Azerbaijani|az;ka|ქართული|Georgian|ge;hy|Հայերեն|Armenian|am;be|Беларуская|Belarusian|by;lt|Lietuvių|Lithuanian|lt;lv|Latviešu|Latvian|lv;et|Eesti|Estonian|ee;sw|Kiswahili|Swahili|ke;af|Afrikaans|Afrikaans|za".split(";").map(s=>{const[c,n,e,f]=s.split("|");return{c,n,e,f}});
-
-const flagEmoji=f=>String.fromCodePoint(...[...f.toUpperCase()].map(c=>127397+c.charCodeAt(0)));
-function flagEl(f){const s=document.createElement("span");s.className="fl";s.textContent=flagEmoji(f);
-  const i=new Image();i.alt="";i.onload=()=>{s.textContent="";s.appendChild(i)};i.src="https://flagcdn.com/w40/"+f+".png";return s}
-let TL="en",trFail=0,trOk=0,trWarn=false;const TC={},TN=new Set(),ORIG=new WeakMap(),RTL=["ar","iw","fa","ur"];
-function paintLang(code){const l=LANGS.find(x=>x.c===code)||LANGS[0],n=flagEl(l.f);n.id="lgFlag";$("lgFlag").replaceWith(n);$("lgCode").textContent=l.c.split("-")[0].toUpperCase()}
-function langList(){
-  const q=$("lgQ").value.trim().toLowerCase(),l=$("lgList");l.innerHTML="";
-  LANGS.filter(x=>!q||(x.n+" "+x.e+" "+x.c).toLowerCase().includes(q)).forEach(x=>{
-    const b=document.createElement("button");b.className="lg";b.innerHTML="<span></span><small></small>";
-    b.firstChild.textContent=x.n;b.children[1].textContent=x.e;b.prepend(flagEl(x.f));b.onclick=()=>setLang(x.c);l.appendChild(b)});
-  if(!l.children.length)l.innerHTML='<div class="empty">Nothing found.</div>';
-}
-async function gtx(text,lang){
-  const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&dt=t&tl="+encodeURIComponent(lang),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"q="+encodeURIComponent(text),signal:AbortSignal.timeout?AbortSignal.timeout(10000):undefined});
-  if(!r.ok)throw new Error(r.status);const j=await r.json();return j[0].map(s=>s[0]).join("");
-}
-function textNodes(root){
-  const out=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;
-    if(!p||/^(SCRIPT|STYLE|CANVAS|TEXTAREA|INPUT|SELECT)$/.test(p.tagName)||p.closest(".notranslate"))return NodeFilter.FILTER_REJECT;
-    return n.nodeValue.trim().length>1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
-  while(w.nextNode())out.push(w.currentNode);return out;
-}
-async function trApply(root){
-  const lang=TL;if(lang==="en"||!ONLINE)return;const K=TC[lang]=TC[lang]||{};
-  const ns=textNodes(root||document.body),src=n=>ORIG.has(n)?ORIG.get(n):n.nodeValue;
-  const need=[...new Set(ns.map(n=>src(n).trim()))].filter(s=>!K[s]);let i=0;
-  await Promise.all(Array.from({length:6},async()=>{while(i<need.length){const s=need[i++];try{K[s]=await gtx(s,lang);trOk++}catch(e){trFail++}}}));
-  if(TL!==lang)return;
-  for(const n of ns){const o=src(n),s=o.trim(),tr=K[s];if(tr){ORIG.set(n,o);TN.add(n);n.nodeValue=o.replace(s,()=>tr)}}
-  const q=$("q");if(q){if(!q.dataset.o)q.dataset.o=q.placeholder;try{const k=q.dataset.o;if(!K[k])K[k]=await gtx(k,lang);q.placeholder=K[k]}catch(e){}}
-  document.documentElement.lang=lang;document.documentElement.dir=RTL.includes(lang)?"rtl":"ltr";
-  if(trFail&&!trOk&&!trWarn){trWarn=true;toast("Translation needs internet access to Google Translate. Open the site in a normal browser.")}
-}
-function setLang(code){
-  try{localStorage.setItem("wb-lang",code)}catch(e){}
-  hide("ovLang");
-  if(!ONLINE&&code!=="en"){showOff("Translation needs internet. Reconnect to change the language.");return}
-  paintLang(code);if(code===TL)return;
-  if(code==="en"){TL="en";for(const n of TN){if(n.isConnected&&ORIG.has(n))n.nodeValue=ORIG.get(n);ORIG.delete(n)}TN.clear();const q=$("q");if(q.dataset.o)q.placeholder=q.dataset.o;document.documentElement.lang="en";document.documentElement.dir="ltr";return}
-  TL=code;trFail=trOk=0;trWarn=false;toast("Translating…");trApply(document.body);
-}
-$("bLang").onclick=()=>{$("lgQ").value="";langList();show("ovLang");setTimeout(()=>$("lgQ").focus(),50)};
-$("bCred").onclick=()=>show("ovCred");$("credClose").onclick=()=>hide("ovCred");
-$("lgQ").addEventListener("input",langList);$("lgClose").onclick=()=>hide("ovLang");
-
-/* ---- offline mode ---- */
-let ONLINE=true,offT=null;
-const isFile=location.protocol==="file:";
-async function ping(ms=4000){
-  if(isFile||navigator.onLine===false)return navigator.onLine!==false;
-  try{const c=new AbortController(),k=setTimeout(()=>c.abort(),ms);await fetch(location.pathname+"?ping="+Date.now(),{method:"HEAD",cache:"no-store",signal:c.signal});clearTimeout(k);return true}catch(e){return false}
-}
-function showOff(why){$("offWhy").innerHTML=(why?why+"<br>":"")+"You can keep reading characters that are already loaded.<br>Вы можете читать уже загруженное.";show("ovOff")}
-function setOnline(v){
-  if(v===ONLINE)return;ONLINE=v;const bar=$("offbar");clearTimeout(offT);bar.hidden=false;
-  if(!v){bar.className="offbar notranslate";bar.textContent="📴 Offline mode · loaded content stays readable"}
-  else{hide("ovOff");bar.className="offbar on notranslate";bar.textContent="✓ Back online";offT=setTimeout(()=>bar.hidden=true,2600);
-    if(TL!=="en"){trFail=trOk=0;trWarn=false;trApply(document.body)}}
-}
-addEventListener("offline",()=>setOnline(false));
-addEventListener("online",async()=>setOnline(await ping()));
-document.addEventListener("visibilitychange",async()=>{if(!document.hidden)setOnline(await ping())});
-setInterval(async()=>{if(!ONLINE&&!document.hidden)setOnline(await ping())},8000);
-/* offline: never open pages that are not loaded yet (external links, APK) */
-document.addEventListener("click",e=>{
-  const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;
-  const u=new URL(a.href,location.href);
-  if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search&&!a.hasAttribute("download"))return;
-  if(!ONLINE){e.preventDefault();e.stopPropagation();showOff("This page has not been loaded yet.");return}
-  /* looks online: external links (logo button, credits…) first check the connection really works */
-  if(isFile||u.origin===location.origin||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
-  e.preventDefault();e.stopPropagation();
-  ping(2500).then(ok=>{if(ok)window.open(a.href,a.target||"_self","noopener");else{setOnline(false);showOff("This page has not been loaded yet.")}});
-},true);
-$("offOk").onclick=()=>hide("ovOff");
-$("offRetry").onclick=async()=>{setOnline(await ping());if(!ONLINE)toast("Still offline")};
-if(navigator.onLine===false)setOnline(false);else ping().then(setOnline);
-/* inside the Android app the APK button is not needed */
-if(/; wv\)/.test(navigator.userAgent)||matchMedia("(display-mode: standalone)").matches){$("bApk").hidden=true;$("apkNote").hidden=true}
-/* ---- Chef Bon says "Bon appétit!" when his page opens; then a 5-minute cooldown (kept even after reload) ---- */
-(function(){const el=$("chefsay");let busy=false;const KEY="chefSayAt",CD=300000;
-  const last=()=>{try{return+localStorage.getItem(KEY)||0}catch(e){return window._csAt||0}};
-  const mark=()=>{const t=Date.now();try{localStorage.setItem(KEY,String(t))}catch(e){window._csAt=t}};
-  window.chefSay=function(){if(!el||busy||Date.now()-last()<CD)return;busy=true;mark();
-    setTimeout(()=>{el.classList.add("on");el.setAttribute("aria-hidden","false");
-      setTimeout(()=>{el.classList.remove("on");el.setAttribute("aria-hidden","true");setTimeout(()=>{busy=false},1000)},4800)},350)}})();
-/* ---- extras: stats, random character, back-to-top, share links (#chef-bon opens his page) ---- */
-function shareChar(c){const u=location.origin+location.pathname+"#"+c.id.replace(/^b-/,"");
-  if(navigator.share)navigator.share({title:c.name+" — WikipediaBon",text:"MrBon character: "+c.name,url:u}).catch(()=>{});
-  else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast("Link copied"),()=>toast(u));else toast(u)}
+// Typing animation
 (function(){
-  const st=$("stats");if(st){const n=ALL.length,r=new Set(ALL.map(c=>c.rarity)).size;
-    st.innerHTML='<span><b class="notranslate" data-n="'+n+'">0</b> characters</span><span><b class="notranslate" data-n="'+r+'">0</b> rarities</span><span>Free app &amp; offline mode</span>';
-    const bs=st.querySelectorAll("b[data-n]"),t0=performance.now();
-    (function step(t){const k=Math.min(1,(t-t0)/900);bs.forEach(b=>b.textContent=Math.round(b.dataset.n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)})(t0)}
-  const top=$("fabTop");let tk=false;
-  addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;top.hidden=scrollY<700})},{passive:true});
-  top.onclick=()=>scrollTo({top:0,behavior:"smooth"});
-  $("fabRand").onclick=()=>{const c=ALL[Math.floor(Math.random()*ALL.length)];detail(c)};
-  const openHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const c=ALL.find(c=>c.id===h||c.id==="b-"+h);if(c&&$("ovDet").hidden)detail(c)};
-  addEventListener("hashchange",openHash);setTimeout(openHash,400);
-  new MutationObserver(()=>{if($("ovDet").hidden&&location.hash&&ALL.some(c=>c.id.replace(/^b-/,"")===location.hash.slice(1))){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}}).observe($("ovDet"),{attributes:true,attributeFilter:["hidden"]});
+  var el = document.getElementById("typed");
+  var text = "MrBon StudioX";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce){ el.textContent = text; return; }
+  var i = 0;
+  setTimeout(function tick(){
+    i++; el.textContent = text.slice(0, i);
+    if (i < text.length) setTimeout(tick, 140);
+  }, 700);
 })();
-if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
-/* ---- start ---- */
-legend();build();
-(()=>{let s="en";try{s=localStorage.getItem("wb-lang")||"en"}catch(e){}paintLang(s);if(s!=="en"){TL=s;setTimeout(()=>trApply(document.body),0)}})();
+// Progress bar
+(function(){
+  var bar = document.getElementById("progress");
+  function update(){
+    var y = window.scrollY || 0;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+})();
+
+// Burger menu
+(function(){
+  var burger = document.getElementById("burger"), menu = document.getElementById("menu");
+  function set(open){
+    menu.classList.toggle("open", open);
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  burger.addEventListener("click", function(e){ e.stopPropagation(); set(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function(e){ if (e.target.closest("a")) set(false); });
+  document.addEventListener("click", function(e){ if (!menu.contains(e.target)) set(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") set(false); });
+})();
+
+// ===== Projects: screenshots, progress and dev log =====
+// Fill this in when you have real material. Empty = a quiet "nothing yet" line.
+//   progress: 0-100 (shows a bar), stage: "Prototype" (text next to the bar)
+//   shots:    ["shots/01.png", "shots/02.png"]  (put the images into a "shots" folder)
+//   log:      [{ date: "2026-11-20", text: "What changed" }]
+var PROJECTS = {
+  sfm:      { progress: null, stage: "", shots: [], log: [] },
+  bonsquad: { progress: null, stage: "", shots: [], log: [] }
+};
+(function(){
+  var box = document.getElementById("lightbox"), big = box.querySelector("img");
+  function close(){ box.classList.remove("on"); }
+  box.addEventListener("click", close);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  document.querySelectorAll(".media").forEach(function(host){
+    var d = PROJECTS[host.getAttribute("data-project")] || {};
+    var shots = d.shots || [], log = d.log || [], has = typeof d.progress === "number";
+    if (!shots.length && !log.length && !has){
+      host.appendChild(el("p", "muted", "No screenshots or updates posted yet."));
+      return;
+    }
+    if (has){
+      var pct = Math.max(0, Math.min(100, d.progress));
+      var st = el("div", "stage");
+      st.appendChild(el("span", "", d.stage || "Progress"));
+      st.appendChild(el("span", "", pct + "%"));
+      var bar = el("div", "bar"), fill = document.createElement("i");
+      fill.style.width = pct + "%";
+      bar.appendChild(fill); host.appendChild(st); host.appendChild(bar);
+    }
+    if (shots.length){
+      var g = el("div", "shots");
+      shots.forEach(function(src, n){
+        var b = el("button", "shot"); b.type = "button";
+        b.setAttribute("aria-label", "Open screenshot " + (n + 1));
+        var im = document.createElement("img"); im.src = src; im.alt = ""; im.loading = "lazy";
+        b.appendChild(im);
+        b.addEventListener("click", function(){ big.src = src; box.classList.add("on"); });
+        g.appendChild(b);
+      });
+      host.appendChild(g);
+    }
+    if (log.length){
+      var ul = el("ul", "log");
+      log.forEach(function(e){
+        var li = document.createElement("li");
+        li.appendChild(el("time", "", e.date)); li.appendChild(el("span", "", e.text));
+        ul.appendChild(li);
+      });
+      host.appendChild(ul);
+    }
+  });
+})();
+
+// ===== Theme (light / dark) =====
+(function(){
+  var root = document.documentElement, btn = document.getElementById("theme");
+  if (!btn) return;
+  function label(){ btn.setAttribute("aria-label", root.getAttribute("data-theme") === "dark" ? "Switch to light mode" : "Switch to dark mode"); }
+  label();
+  btn.addEventListener("click", function(){
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("mrbon_theme", next); } catch (e) {}
+    label();
+  });
+})();
+
+// ===== Space: a black-and-white spiral galaxy that slowly turns =====
+(function(){
+  var hero = document.getElementById("top"), cv = document.getElementById("space");
+  if (!hero || !cv || !cv.getContext) return;
+  var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var TILT = -0.5, SQUASH = 0.42, LEVELS = 5;
+  var W = 0, H = 0, R = 0, cx = 0, cy = 0, stars = [], parts = [], visible = true, raf = 0, timer = 0;
+
+  function gauss(){ return (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2; }
+
+  function build(){
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = W / 2; cy = H * 0.5; R = Math.max(W, H * 0.8) * 0.55;
+
+    stars = [];
+    for (var i = 0, n = Math.round(W * H / 11000); i < n; i++){
+      stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + .3,
+                   p: Math.random() * 6.28, k: Math.random() * 1.4 + .5, big: Math.random() < .05 });
+    }
+    // galaxy: two spiral arms + a round bulge, particles grouped by brightness
+    parts = [];
+    for (var l = 0; l < LEVELS; l++) parts.push([]);
+    var N = Math.round(Math.min(4500, Math.max(2500, W * H / 200)));
+    for (var j = 0; j < N; j++){
+      var d, th;
+      var kind = Math.random();
+      if (kind < 0.16){ d = Math.pow(Math.random(), 2.6) * 0.4; th = Math.random() * 6.2832; }                 // bulge
+      else if (kind < 0.44){ d = Math.pow(Math.random(), 1.7); th = Math.random() * 6.2832; }                 // faint disk
+      else { d = Math.pow(Math.random(), 1.25); th = (j % 2) * Math.PI + d * 4.6 + gauss() * (0.5 * (1 - d) + 0.14); }   // two arms
+      var lvl = Math.min(LEVELS - 1, Math.floor((Math.pow(1 - d, 1.2) * 0.75 + Math.random() * 0.35) * LEVELS));
+      parts[lvl].push({ th: th, d: d, s: Math.random() < 0.05 ? 2 : 1 });
+    }
+  }
+
+  function draw(t){
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    var c = dark ? "255,255,255" : "17,17,17", gain = dark ? 1 : 0.8;
+    ctx.clearRect(0, 0, W, H);
+
+    stars.forEach(function(s){                       // twinkling background stars
+      var a = (0.25 + 0.75 * Math.abs(Math.sin(t / 1000 * s.k + s.p))) * (dark ? 1 : 0.45);
+      ctx.fillStyle = "rgba(" + c + "," + a.toFixed(3) + ")";
+      if (s.big){
+        var q = s.r * 4;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y - q); ctx.lineTo(s.x + q * .25, s.y - q * .25); ctx.lineTo(s.x + q, s.y);
+        ctx.lineTo(s.x + q * .25, s.y + q * .25); ctx.lineTo(s.x, s.y + q); ctx.lineTo(s.x - q * .25, s.y + q * .25);
+        ctx.lineTo(s.x - q, s.y); ctx.lineTo(s.x - q * .25, s.y - q * .25); ctx.closePath(); ctx.fill();
+      } else { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill(); }
+    });
+
+    ctx.save();                                      // soft glow of the galactic core
+    ctx.translate(cx, cy); ctx.rotate(TILT); ctx.scale(1, SQUASH);
+    var g = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+    g.addColorStop(0, "rgba(" + c + "," + (0.62 * gain) + ")");
+    g.addColorStop(0.12, "rgba(" + c + "," + (0.3 * gain) + ")");
+    g.addColorStop(0.4, "rgba(" + c + "," + (0.07 * gain) + ")");
+    g.addColorStop(1, "rgba(" + c + ",0)");
+    ctx.fillStyle = g; ctx.fillRect(-R, -R, 2 * R, 2 * R);
+    ctx.restore();
+
+    var cosT = Math.cos(TILT), sinT = Math.sin(TILT);
+    for (var l = 0; l < LEVELS; l++){                // millions of suns, in miniature
+      ctx.fillStyle = "rgba(" + c + "," + ((0.18 + 0.82 * (l + 1) / LEVELS) * gain).toFixed(2) + ")";
+      var arr = parts[l];
+      for (var i = 0; i < arr.length; i++){
+        var p = arr[i], th = p.th + (reduce ? 0 : t * 0.00005 / (p.d + 0.22));   // inner part turns faster
+        var x = Math.cos(th) * p.d * R, y = Math.sin(th) * p.d * R * SQUASH;
+        ctx.fillRect(cx + x * cosT - y * sinT, cy + x * sinT + y * cosT, p.s, p.s);
+      }
+    }
+  }
+  function loop(t){ draw(t); if (visible && !reduce) raf = requestAnimationFrame(loop); }
+  function start(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
+
+  build(); start();
+  window.addEventListener("resize", function(){ clearTimeout(timer); timer = setTimeout(function(){ build(); start(); }, 150); });
+  document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("#theme")) start(); });
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible) start(); }, { threshold: 0 }).observe(hero);
+  }
+})();
+
+// ===== Menu: highlight the section you are in =====
+(function(){
+  var links = {};
+  document.querySelectorAll(".mgrid a").forEach(function(a){ links[a.getAttribute("href").slice(1)] = a; });
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      Object.keys(links).forEach(function(k){ links[k].classList.toggle("active", k === e.target.id); });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  Object.keys(links).forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
+})();
+
+// ===== Secret: MrBon Virus jumpscare =====
+// 10 taps on the bear -> the image slams in AT ONCE and stays 1 second (with the sound)
+// -> it vanishes and the whole screen is saturated red -> the red fades (darker, less
+// saturated, more transparent) until scream.mp3 ends, the site showing through.
+// Once per calendar day per browser (localStorage).
+(function(){
+  var bear = document.getElementById("bear");
+  var scare = document.getElementById("scare");
+  var redout = document.getElementById("redout");
+  var audio = document.getElementById("scream");
+  if (!bear || !scare || !redout || !audio) return;
+
+  var KEY = "mrbon_scare_day", IMG_MS = 1000, FALLBACK_MS = 5800;
+  var clicks = 0, busy = false, primed = false, memDay = null;
+
+  function today(){ var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  // owner test: open the site with ?resetscare in the address to allow it again today
+  if (/[?&]resetscare/.test(location.search)){ try { localStorage.removeItem(KEY); } catch (e) {} }
+  function seenToday(){
+    try { return localStorage.getItem(KEY) === today(); } catch (e) { return memDay === today(); }
+  }
+  function markSeen(){
+    memDay = today();
+    try { localStorage.setItem(KEY, today()); } catch (e) {}
+  }
+
+  // On the first tap: decode the image and "unlock" the audio silently,
+  // so the 10th tap shows the scare with no delay (browsers/phones block cold audio).
+  function prime(){
+    if (primed) return; primed = true;
+    var im = scare.querySelector("img");
+    if (im && im.decode) im.decode().catch(function(){});
+    try {
+      audio.muted = true;
+      var p = audio.play();
+      var undo = function(){ if (!busy){ audio.pause(); try { audio.currentTime = 0; } catch (e) {} } audio.muted = false; };
+      if (p && p.then) p.then(undo, function(){ audio.muted = false; }); else undo();
+    } catch (e) { audio.muted = false; }
+  }
+
+  function run(){
+    busy = true; markSeen();
+    var t0 = performance.now(), last = 0, raf = 0, done = false, redOn = false;
+
+    // 1. image appears immediately, sound starts with it
+    scare.classList.add("on");
+    audio.muted = false;
+    try { audio.currentTime = 0; } catch (e) {}
+    audio.onended = function(){ finish(false); };
+    var p = audio.play();
+    if (p && p.catch) p.catch(function(){});          // blocked: the timer drives the fade
+    if (navigator.vibrate) navigator.vibrate([250, 80, 350]);
+
+    function total(){ var d = audio.duration; return (isFinite(d) && d > 0) ? d * 1000 : FALLBACK_MS; }
+    function elapsed(){
+      var a = audio.currentTime * 1000;
+      return (!audio.paused && a > 0) ? a : performance.now() - t0;   // follow the audio, else the clock
+    }
+    function finish(skipAudio){
+      if (done) return; done = true;
+      cancelAnimationFrame(raf);
+      document.removeEventListener("keydown", onKey);
+      if (skipAudio){ try { audio.pause(); } catch (e) {} }
+      scare.classList.remove("on");
+      redout.classList.remove("on");
+      redout.style.opacity = "0";
+      busy = false;
+    }
+    function onKey(e){ if (e.key === "Escape") finish(true); }
+    document.addEventListener("keydown", onKey);
+
+    function frame(){
+      if (done) return;
+      var wall = performance.now() - t0;
+      var e = Math.max(last, elapsed()); last = e;
+
+      // 2. after exactly 1 second the image disappears and the screen turns red
+      if (!redOn && wall >= IMG_MS){
+        redOn = true;
+        scare.classList.remove("on");
+        redout.style.background = "rgb(255,0,0)";
+        redout.style.opacity = "0.97";
+        redout.classList.add("on");
+      }
+      // 3. red gets darker, less saturated and more transparent until the audio ends
+      if (redOn){
+        var k = Math.min(1, Math.max(0, e - IMG_MS) / Math.max(1, total() - IMG_MS));
+        redout.style.background = "rgb(" + Math.round(255 - 195 * k) + "," + Math.round(25 * k) + "," + Math.round(25 * k) + ")";
+        redout.style.opacity = String(0.97 * (1 - k));
+        if (k >= 1){ finish(false); return; }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  bear.addEventListener("click", function(){
+    if (busy || seenToday()) return;
+    prime();
+    clicks++;
+    if (clicks >= 10){ clicks = 0; run(); }
+  });
+})();
+
+// Reveal on scroll
+(function(){
+  var items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)){ items.forEach(function(e){ e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.25 });
+  items.forEach(function(e){ io.observe(e); });
+})();
 </script>
 </body>
 </html>
