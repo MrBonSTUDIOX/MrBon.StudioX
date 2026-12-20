@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — MrBon StudioX</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:Roboto,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#eef2ff;line-height:1.55;
+background:radial-gradient(ellipse 90% 60% at 0% 0%,#1d3a8f 0%,rgba(29,58,143,0) 60%),linear-gradient(160deg,#10163a 0%,#0b0f22 55%,#080b18 100%);background-attachment:fixed}
+a{color:#8ab4ff}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 56px}
+.glass{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:28px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.back{display:inline-block;margin:6px 0 16px;padding:10px 20px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3)}
+.back:hover,.back:focus-visible{background:rgba(255,255,255,.2)}
+.hero{padding:28px 22px;text-align:center}
+.avatar{width:132px;height:132px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(110,170,255,.35),rgba(110,170,255,.06) 70%);border:2px solid rgba(138,180,255,.55);box-shadow:0 0 38px rgba(77,141,255,.45)}
+.avatar img{height:92px;width:auto;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+h1{margin:0 0 4px;font-size:clamp(26px,6vw,36px);line-height:1.15}
+.badge{display:inline-block;margin:6px 0 10px;padding:4px 14px;border-radius:999px;background:rgba(138,180,255,.16);border:1px solid rgba(138,180,255,.5);font-weight:700;font-size:14px;letter-spacing:.04em}
+.lead{margin:0 auto;max-width:520px;opacity:.85}
+.sec{margin-top:18px;padding:24px 22px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,5vw,26px);display:flex;align-items:center;gap:10px}
+.sec h2 svg{flex:none}
+.sec p{margin:8px 0}
+.sec ul{margin:10px 0 16px;padding-left:22px}
+.sec li{margin:5px 0}
+.mail{border-color:rgba(77,141,255,.45)}
+.mail h2 svg{color:#6ea3ff}
+.disc{border-color:rgba(114,127,255,.55);background:rgba(88,101,242,.1)}
+.disc h2 svg{color:#8e9bff}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:14px 22px;border-radius:999px;font-weight:800;font-size:18px;text-decoration:none;color:#fff;word-break:break-word;transition:transform .2s,box-shadow .2s}
+.cta:hover,.cta:focus-visible{transform:translateY(-2px)}
+.cta.m{background:#2f6bff;box-shadow:0 8px 24px rgba(47,107,255,.4)}
+.cta.d{background:#5865f2;box-shadow:0 8px 24px rgba(88,101,242,.45)}
+.warn{margin:14px 0;padding:14px 16px;border-radius:16px;background:rgba(255,196,77,.1);border:1px solid rgba(255,196,77,.5)}
+.warn strong{color:#ffd37a}
+.how{opacity:.85;font-size:15px}
+.foot{text-align:center;margin-top:22px;font-size:14px;opacity:.6}
+@media (max-width:420px){.sec,.hero{padding:20px 16px}.cta{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.cta{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="https://mrbonstudiox.github.io/MrBon.StudioX/">&larr; Back to MrBon StudioX</a>
+
+  <header class="glass hero">
+    <div class="avatar"><img src="data:image/png;base64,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" alt="IronTurboMax logo" width="62" height="92"></div>
+    <h1>Contact MrBon StudioX</h1>
+    <span class="badge">IronTurboMax &mdash; MrBon StudioX Support</span>
+    <p class="lead">IronTurboMax is the official support identity of MrBon StudioX. Choose the right channel below: email for complaints and reports, Discord for technical help.</p>
+  </header>
+
+  <section class="glass sec mail" aria-labelledby="mail-h">
+    <h2 id="mail-h"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>Email Support &mdash; Reports and Complaints</h2>
+    <p>You can contact us directly by email. All general reports, complaints and inquiries should be sent to the address below, for example:</p>
+    <ul>
+      <li>Complaints about MrBon StudioX</li>
+      <li>Reports of problems with our websites and projects</li>
+      <li>Incorrect information or content</li>
+      <li>Privacy concerns</li>
+      <li>General questions and requests for assistance</li>
+      <li>Other complaints or reports concerning the company</li>
+    </ul>
+    <a class="cta m" href="mailto:ironturbomax@gmail.com">ironturbomax@gmail.com</a>
+  </section>
+
+  <section class="glass sec disc" aria-labelledby="disc-h">
+    <h2 id="disc-h"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.3A8 8 0 1 1 21 12z"/></svg>Official Discord Support</h2>
+    <p>For technical and community support you must use the official MrBon StudioX Discord server and create a <strong>support ticket</strong>:</p>
+    <ul>
+      <li>Suggestions and recommendations</li>
+      <li>Technical problems and bug reports</li>
+      <li>Hacker or hacking-related incidents</li>
+      <li>Exploits and security vulnerabilities</li>
+      <li>Other technical issues requiring investigation</li>
+    </ul>
+    <div class="warn"><strong>Important:</strong> hacking incidents, exploits and security vulnerability reports must be submitted through a Discord support ticket.</div>
+    <a class="cta d" href="https://discord.gg/MED4eb9MPr" target="_blank" rel="noopener">MrBon StudioX Support Center</a>
+    <p class="how">Join the server with the link above, then open a support ticket and describe the problem. Screenshots help.</p>
+  </section>
+
+  <p class="foot">MrBon StudioX &middot; Official contact page</p>
+</main>
+</body>
+</html>
